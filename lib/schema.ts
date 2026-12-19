@@ -87,4 +87,12 @@ create table if not exists applications (
   created_at timestamptz not null default now(),
   primary key (user_id, drive_id)
 );
+-- The app connects as the database owner. Row level security with no policies keeps the
+-- tables closed to Supabase's public data API, so nothing is reachable with the anon key.
+alter table programmes enable row level security;
+alter table users enable row level security;
+alter table posts enable row level security;
+alter table drives enable row level security;
+alter table resume_profiles enable row level security;
+alter table applications enable row level security;
 `;
