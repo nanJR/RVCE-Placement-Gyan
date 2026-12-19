@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Tokens ----------
+   Warm paper surfaces, ink outlines and flat offset shadows.
+   Five tones, each with one meaning everywhere:
+     indigo = Placement      plum  = Internship
+     green  = met / strong   teal  = good fit
+     amber  = partial / stretch / warning
+     rose   = missing / not eligible / flagged
+   Each tone has: solid (shapes, borders), fill (tag and card backgrounds),
+   on (text placed on fill). Text never sits on a solid colour. */
+:root {
+  --bg: #f4f0e6;
+  --surface: #fffdf7;
+  --surface-2: #ece6d8;
+  --ink: #1d1b24;
+  --muted: #55505e;
+  --line: #1d1b24;
+  --line-soft: #cbc2b1;
+  --shadow: rgba(29, 27, 36, 0.2);
+  --focus: #4338ca;
+  --primary: #3f37c9;
+  --on-primary: #ffffff;
+  --mark: #f6d36b; /* highlighter */
+
+  --indigo: #4f46e5; --indigo-fill: #e1e0fb; --indigo-on: #2c2690;
+  --teal: #0f8f84;   --teal-fill: #cdebe6;   --teal-on: #0a4b45;
+  --plum: #9b3d8c;   --plum-fill: #f1d9ec;   --plum-on: #5c1d52;
+  --green: #2f8f3a;  --green-fill: #d6ecd2;  --green-on: #1d5320;
+  --amber: #c98a06;  --amber-fill: #f8e6b4;  --amber-on: #5f4100;
+  --rose: #c43c4f;   --rose-fill: #f7d5d8;   --rose-on: #7a1a28;
+  --gray-fill: #e6e1d6; --gray-on: #3f3b46;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #16151b;
+  --surface: #201f27;
+  --surface-2: #2a2932;
+  --ink: #ece9f1;
+  --muted: #b8b3c2;
+  --line: #8c8797;
+  --line-soft: #3b3945;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --focus: #b4b0ff;
+  --primary: #b4b0ff;
+  --on-primary: #1d1866;
+  --mark: rgba(246, 211, 107, 0.38);
+
+  --indigo-fill: #bdbaff; --indigo-on: #1d1866;
+  --teal-fill: #9fdcd3;   --teal-on: #06352f;
+  --plum-fill: #e8b9df;   --plum-on: #3d0f36;
+  --green-fill: #aedba7;  --green-on: #12391a;
+  --amber-fill: #f3d48a;  --amber-on: #3f2c00;
+  --rose-fill: #f2b5bd;   --rose-on: #5a1019;
+  --gray-fill: #3b3945;   --gray-on: #e2dfe8;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+  --shadow-flat: 3px 3px 0 0 var(--shadow);
+  --shadow-flat-lg: 5px 5px 0 0 var(--shadow);
+}
+
+.tone-indigo { --t-solid: var(--indigo); --t-fill: var(--indigo-fill); --t-on: var(--indigo-on); }
+.tone-teal   { --t-solid: var(--teal);   --t-fill: var(--teal-fill);   --t-on: var(--teal-on); }
+.tone-plum   { --t-solid: var(--plum);   --t-fill: var(--plum-fill);   --t-on: var(--plum-on); }
+.tone-green  { --t-solid: var(--green);  --t-fill: var(--green-fill);  --t-on: var(--green-on); }
+.tone-amber  { --t-solid: var(--amber);  --t-fill: var(--amber-fill);  --t-on: var(--amber-on); }
+.tone-rose   { --t-solid: var(--rose);   --t-fill: var(--rose-fill);   --t-on: var(--rose-on); }
+.tone-gray   { --t-solid: var(--line-soft); --t-fill: var(--gray-fill); --t-on: var(--gray-on); }
+
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font-sans); font-size: 0.975rem; line-height: 1.55; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.015em; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+
+/* The signature: a highlighter stroke behind one word of each page title. */
+.hl {
+  background-image: linear-gradient(100deg, transparent 0.15em, var(--mark) 0.2em, var(--mark) calc(100% - 0.2em), transparent calc(100% - 0.1em));
+  background-size: 100% 0.5em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  padding: 0 0.08em;
+  margin: 0 -0.08em;
+}
+
+/* Press feel for outlined controls: shadow shrinks as it's pushed down. */
+.press { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+@media (hover: hover) { .press:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 0 var(--shadow); } }
+.press:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 0 var(--shadow); }
+
+/* Data tables: dense, ruled, readable. */
+.data-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.925rem; }
+.data-table th { text-align: left; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 0.6rem 0.9rem; border-bottom: 2px solid var(--line); background: var(--surface-2); }
+.data-table td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table tbody tr:hover td { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+
+.prose-post p + p { margin-top: 0.75rem; }
+
+input, select, textarea { font: inherit; }
+input[type="file"]::file-selector-button { font: inherit; }
+
+summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .press:hover { transform: none; }
+}

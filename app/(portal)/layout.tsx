@@ -1,0 +1,60 @@
+import Link from "next/link";
+import { LogOut } from "lucide-react";
+import { requireUser } from "@/lib/auth";
+import { isDemoDatabase } from "@/lib/db";
+import { aiEnabled } from "@/lib/ai/client";
+import { NavLinks, TabBar } from "@/components/Nav";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { Logo } from "@/components/Logo";
+
+export default async function PortalLayout({ children }: { children: React.ReactNode }) {
+  const user = await requireUser();
+  const initials = user.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  return (
+    <>
+      <header className="sticky top-0 z-30 border-b-2 border-line bg-surface/95 backdrop-blur-sm">
+        <div className="flex h-16 items-center justify-between gap-4 px-4 md:px-6">
+          <Link href="/" className="rounded-lg">
+            <Logo />
+          </Link>
+          <NavLinks admin={user.role === "admin"} />
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <details className="relative">
+              <summary className="press grid size-10 cursor-pointer list-none place-items-center rounded-lg border-2 border-line bg-[var(--indigo-fill)] font-mono text-sm font-semibold text-[var(--indigo-on)] shadow-flat" aria-label="Account">
+                {initials}
+              </summary>
+              <div className="absolute right-0 mt-2 w-64 rounded-xl border-2 border-line bg-surface p-3 shadow-flat-lg">
+                <p className="font-semibold">{user.name}</p>
+                <p className="truncate text-sm text-muted">{user.email}</p>
+                <p className="mt-1 text-sm text-muted">
+                  {user.role === "admin" ? "Placement cell" : `${user.programme_code ?? ""} · Batch ${user.batch ?? ""}`}
+                </p>
+                <div className="mt-3 flex gap-2 border-t border-line-soft pt-3">
+                  <Link href="/welcome" className="rounded-md px-2 py-1 text-sm font-semibold hover:bg-surface-2">Profile</Link>
+                  <form action="/api/auth/logout" method="post" className="ml-auto">
+                    <button className="flex items-center gap-1.5 rounded-md px-2 py-1 text-sm font-semibold hover:bg-surface-2">
+                      <LogOut aria-hidden className="size-4" /> Sign out
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </header>
+      <main id="main" className="mx-auto w-full max-w-6xl px-4 pb-28 pt-8 md:px-6 lg:pb-16">
+        {children}
+      </main>
+      <footer className="hidden border-t-2 border-line px-6 py-5 text-sm text-muted lg:block">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3">
+          <p>Placement Gyan is a student project for RVCE. Posts are written by seniors and checked by the placement cell before they appear.</p>
+          <p className="font-mono text-xs">
+            {isDemoDatabase() ? "demo database" : "live database"} · {aiEnabled() ? "AI on" : "AI off"}
+          </p>
+        </div>
+      </footer>
+      <TabBar admin={user.role === "admin"} />
+    </>
+  );
+}
