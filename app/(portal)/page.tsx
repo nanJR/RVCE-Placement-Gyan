@@ -108,6 +108,7 @@ export default async function GyanPage({ searchParams }: { searchParams: SP }) {
                     <td><Tag tone={categoryTone(p.category)}>{p.category}</Tag></td>
                     <td>
                       <span className="font-semibold">{p.company}</span>
+                      {p.is_sample && <SampleTag />}
                       <span className="block text-sm text-muted">{p.role}</span>
                     </td>
                     <td className="font-mono font-medium">{p.year}</td>
@@ -129,7 +130,7 @@ export default async function GyanPage({ searchParams }: { searchParams: SP }) {
               <li key={p.id}>
                 <Link prefetch={false} href={`/posts/${p.id}`} className="press block rounded-xl border border-line bg-surface p-4 shadow-flat">
                   <div className="mb-1 flex items-center justify-between gap-2">
-                    <Tag tone={categoryTone(p.category)}>{p.category}</Tag>
+                    <span className="flex items-center gap-1.5"><Tag tone={categoryTone(p.category)}>{p.category}</Tag>{p.is_sample && <SampleTag />}</span>
                     <span className="font-mono text-sm font-medium">{p.year}</span>
                   </div>
                   <p className="font-semibold">{p.company}</p>
@@ -147,6 +148,10 @@ export default async function GyanPage({ searchParams }: { searchParams: SP }) {
       )}
     </>
   );
+}
+
+function SampleTag() {
+  return <span title="Made-up post for the demo" className="ml-1.5 rounded-full border border-dashed border-line-strong px-2 py-0.5 align-middle font-mono text-[0.65rem] uppercase tracking-wider text-muted">Sample</span>;
 }
 
 function Pager({ page, pages, href }: { page: number; pages: number; href: (n: number) => string }) {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Check, CircleCheckBig, ListChecks, Send, Trash2, TrendingUp } from "lucide-react";
 import { requireUser } from "@/lib/auth";
-import { applications, fmtDate, getProfile, publishedDrives, RESUME_DAYS } from "@/lib/placements";
+import { applications, driveMeta, fmtDate, getProfile, publishedDrives, RESUME_DAYS } from "@/lib/placements";
 import { rankDrives, type FitResult } from "@/lib/scoring";
 import { programmeName } from "@/lib/programmes";
 import { AiNote, Button, Card, Empty, PageTitle, StatTile, Tag, categoryTone, type Tone } from "@/components/ui";
@@ -112,7 +112,7 @@ export default async function PlacementsPage() {
                 <div className="my-2"><ScoreBar score={fit.score} tone={bandTone(fit.band)} /></div>
                 <p className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-muted">
                   <Tag tone={categoryTone(drive.category)}>{drive.category}</Tag>
-                  {fmtDate(drive.drive_date)} · {drive.ctc_band}
+                  {driveMeta(drive, fmtDate)}
                   {appliedIds.has(drive.id) && <> · applied</>}
                 </p>
               </Link>
@@ -145,7 +145,7 @@ export default async function PlacementsPage() {
                         <Tag tone={categoryTone(drive.category)}>{drive.category}</Tag>
                         {drive.offer_type !== "Regular" && <Tag>{drive.offer_type}</Tag>}
                       </span>
-                      <span className="mt-1 block font-mono text-xs text-muted">{fmtDate(drive.drive_date)} · {drive.ctc_band}</span>
+                      <span className="mt-1 block font-mono text-xs text-muted">{driveMeta(drive, fmtDate)}</span>
                     </td>
                     <td>
                       <Tag tone={bandTone(fit.band)}>{fit.band}</Tag>

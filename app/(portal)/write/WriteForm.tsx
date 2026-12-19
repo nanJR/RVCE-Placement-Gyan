@@ -98,7 +98,7 @@ export function WriteForm({ aiOn, defaultProgramme, programmes, userName }: { ai
         <Card className="p-5">
           <h2 className="mb-1 font-display text-lg font-bold">1. Paste your notes</h2>
           <p className="mb-3 text-sm text-muted">Optional. Rough is fine. Skip this if you&apos;d rather fill the sections yourself.</p>
-          <Textarea rows={6} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="eg. Kestrel process engg 2025. OA had aptitude + line balancing + control charts. Then tech round with 2 plant engineers, asked about my kaizen project in detail…" aria-label="Your notes" />
+          <Textarea rows={6} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="eg. Bosch GET 2025. OA had aptitude + manufacturing basics + control charts. Then tech round with 2 plant engineers, asked about my kaizen project in detail…" aria-label="Your notes" />
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <Button type="button" variant="secondary" onClick={sort} disabled={!aiOn || sorting || notes.trim().length === 0}>
               {sorting ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : <Wand2 aria-hidden className="size-4" />}

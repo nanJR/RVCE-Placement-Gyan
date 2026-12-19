@@ -87,6 +87,11 @@ create table if not exists applications (
   created_at timestamptz not null default now(),
   primary key (user_id, drive_id)
 );
+-- Added after v1; "if not exists" keeps this safe to re-run on older databases.
+alter table users  add column if not exists password_hash text;   -- scrypt; only for password accounts
+alter table posts  add column if not exists is_sample boolean not null default false;
+alter table drives add column if not exists is_sample boolean not null default false;
+
 -- The app connects as the database owner. Row level security with no policies keeps the
 -- tables closed to Supabase's public data API, so nothing is reachable with the anon key.
 alter table programmes enable row level security;

@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "db:setup": "node --experimental-strip-types scripts/setup-db.ts",
+    "db:password": "node --experimental-strip-types scripts/set-password.ts",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "typecheck": "tsc --noEmit"
   },

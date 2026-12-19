@@ -18,6 +18,7 @@ export type Post = {
   sections: Sections;
   status: "pending" | "published" | "rejected";
   flags: Flag[];
+  is_sample: boolean;
   created_at: string;
 };
 

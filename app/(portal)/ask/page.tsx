@@ -11,10 +11,10 @@ export const metadata = { title: "Ask Gyan" };
 export const maxDuration = 60;
 
 const EXAMPLES = [
-  "What does the Kestrel Systems online test cover?",
+  "What does the Cisco online test cover?",
   "How should I prepare for consulting case interviews?",
-  "Do IEM students get data analyst roles?",
-  "What do plant roles ask in the technical interview?",
+  "How do non-CS students prepare for NVIDIA?",
+  "What does Bosch ask in the technical interview?",
 ];
 
 export default async function AskPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
@@ -29,7 +29,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
       />
       <Card className="mb-6 p-4 md:p-5">
         <form className="flex flex-col gap-2 sm:flex-row" role="search">
-          <Input name="q" defaultValue={q} placeholder="eg. What do Harbor Labs interviews focus on?" aria-label="Your question" maxLength={300} />
+          <Input name="q" defaultValue={q} placeholder="eg. What do Oracle interviews focus on?" aria-label="Your question" maxLength={300} />
           <Button type="submit" className="shrink-0">Ask</Button>
         </form>
         {!q && (

@@ -54,10 +54,21 @@ export const SKILLS: Skill[] = [
   S("Git", "devtools", ["git", "github", "version control"]),
   S("Cloud", "cloud", ["aws", "azure", "gcp", "google cloud", "cloud computing"]),
   S("Docker", "cloud", ["docker", "kubernetes", "containers"]),
+  S("C programming", "systems", ["c programming", "c language", "embedded c"]),
+  S("Operating systems", "systems", ["operating systems", "linux", "multithreading", "os concepts"]),
+  S("Computer networks", "networking", ["computer networks", "networking", "tcp/ip", "ccna", "routing and switching"]),
+
+  // Electronics
+  S("Embedded systems", "embedded", ["embedded systems", "microcontrollers", "arduino", "rtos", "firmware"]),
+  S("Digital design", "vlsi", ["digital design", "verilog", "vhdl", "vlsi", "rtl design"]),
 
   // Mechanical and design
   S("AutoCAD", "cad", ["autocad"]),
+  S("Structural analysis", "civil", ["structural analysis", "staad", "staad pro", "etabs"]),
   S("SolidWorks", "cad", ["solidworks", "creo", "catia", "fusion 360", "3d modelling", "3d modeling"]),
+
+  // Life sciences
+  S("GMP", "pharma", ["gmp", "good manufacturing practice", "glp", "capa"]),
 
   // Professional
   S("Communication", "soft", ["communication", "presentation skills", "public speaking"]),

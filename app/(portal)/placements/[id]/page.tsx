@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Check, CircleDashed, Minus, X } from "lucide-react";
 import { requireUser } from "@/lib/auth";
-import { applications, fmtDate, getDrive, getProfile } from "@/lib/placements";
+import { applications, driveMeta, fmtDate, getDrive, getProfile } from "@/lib/placements";
 import { postsForCompany } from "@/lib/posts";
 import { scoreDrive, WEIGHTS, type Match } from "@/lib/scoring";
 import { Button, Card, Tag, categoryTone, cx } from "@/components/ui";
@@ -46,7 +46,7 @@ export default async function FitDetailPage({ params }: { params: Promise<{ id: 
           <h1 className="text-[2rem] font-bold leading-tight">
             {drive.company} <span className="font-semibold text-muted">· {drive.role}</span>
           </h1>
-          <p className="mt-1 font-mono text-sm text-muted">Drive {fmtDate(drive.drive_date, { day: "numeric", month: "long", year: "numeric" })} · {drive.ctc_band}</p>
+          <p className="mt-1 font-mono text-sm text-muted">Drive {driveMeta(drive, (d) => fmtDate(d, { day: "numeric", month: "long", year: "numeric" }))}</p>
           {drive.summary && <p className="mt-3 max-w-[65ch]">{drive.summary}</p>}
         </div>
         {fit.score != null && (

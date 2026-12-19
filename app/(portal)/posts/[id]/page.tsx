@@ -36,6 +36,11 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
             This post is {post.status === "pending" ? "waiting for review" : "rejected"} and is visible only to the placement cell.
           </p>
         )}
+        {post.is_sample && (
+          <p className="mb-4 rounded-lg border border-dashed border-line-strong bg-surface px-4 py-2 text-sm text-muted">
+            <span className="font-semibold text-ink">Sample post.</span> {post.company} is a real recruiter, but this senior and their account are made up for the demo.
+          </p>
+        )}
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <Tag tone={categoryTone(post.category)}>{post.category}</Tag>
           <span className="font-mono text-xs text-muted">by {post.author_name}{post.cgpa ? ` · CGPA ${Number(post.cgpa).toFixed(2)}` : ""}</span>

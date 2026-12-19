@@ -28,6 +28,7 @@ export type Drive = {
   must_have: string[];
   nice_to_have: string[];
   summary: string | null;
+  is_sample?: boolean;
 };
 
 export type Match = {

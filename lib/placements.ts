@@ -14,6 +14,10 @@ const toDrive = (r: DriveRow): Drive => ({
   drive_date: r.drive_date == null ? null : r.drive_date instanceof Date ? r.drive_date.toISOString().slice(0, 10) : String(r.drive_date).slice(0, 10),
 });
 
+/** The grey line under a drive: date and pay band, or a sample label for demo drives. */
+export const driveMeta = (d: Drive, fmt: (s: string | null) => string) =>
+  [fmt(d.drive_date), d.ctc_band ?? (d.is_sample ? "Sample drive" : null)].filter(Boolean).join(" · ");
+
 export async function publishedDrives(): Promise<Drive[]> {
   return (await query<DriveRow>("select * from drives where status = 'published' order by drive_date nulls last, company")).map(toDrive);
 }

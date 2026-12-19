@@ -27,7 +27,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000 and use a demo account. With no environment variables set, it runs on a built-in in-memory Postgres (PGlite) seeded with sample posts and drives, and AI features use the rule-based fallbacks. All company and student names in the sample data are made up.
+Open http://localhost:3000 and use a demo account. With no environment variables set, it runs on a built-in in-memory Postgres (PGlite) seeded with sample posts and drives, and AI features use the rule-based fallbacks. Sample posts and drives use real recruiter names so the demo looks like a real season, but the seniors, their accounts and the drive details are made up, and the portal labels them Sample. Set `DEMO_PASSWORD` to give the three demo accounts a password locally.
 
 ```bash
 npm test        # scoring and privacy tests
@@ -53,7 +53,7 @@ npm run build   # production build
 
 ### College Google sign-in
 
-In Google Cloud Console, create an OAuth client ID of type **Web application** and add the redirect URI `https://YOUR-SITE.vercel.app/api/auth/callback`. Only verified `@rvce.edu.in` accounts are let in (change with `ALLOWED_EMAIL_DOMAIN`). Until Google sign-in is configured, the login page shows demo accounts instead; set `DEMO_LOGIN=true` to keep them alongside Google sign-in for evaluators.
+In Google Cloud Console, create an OAuth client ID of type **Web application** and add the redirect URI `https://YOUR-SITE.vercel.app/api/auth/callback`. Only verified `@rvce.edu.in` accounts are let in (change with `ALLOWED_EMAIL_DOMAIN`). Until Google sign-in is configured, the login page offers email and password sign-in for the Junior, Final year and Placement cell demo accounts; set `DEMO_LOGIN=true` to keep it alongside Google sign-in for evaluators. Passwords are stored only as scrypt hashes. Set one with `npm run db:password -- <email> <password>`.
 
 ## Privacy rules built into the code
 
