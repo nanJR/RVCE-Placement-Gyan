@@ -17,7 +17,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
   return (
     <main id="main" className="mx-auto max-w-xl px-4 py-10">
       <div className="mb-6"><Logo /></div>
-      <form action={saveProfile} className="rounded-xl border-2 border-line bg-surface p-6 shadow-flat-lg">
+      <form action={saveProfile} className="rounded-xl border border-line bg-surface p-6 shadow-flat-lg">
         <h1 className="text-2xl font-bold">{user.consent_at ? "Your profile" : `Welcome, ${user.name.split(" ")[0]}`}</h1>
         <p className="mt-1 text-muted">Two details so search and company eligibility work for you.</p>
 
@@ -39,7 +39,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
           </Field>
         </div>
 
-        <div className="mt-6 rounded-lg border-2 border-line-soft bg-surface-2 p-4 text-sm">
+        <div className="mt-6 rounded-lg border border-line-soft bg-surface-2 p-4 text-sm">
           <p className="mb-2 font-semibold">What we store, and for how long</p>
           <ul className="list-disc space-y-1 pl-5 text-muted">
             <li>Your name, college email, programme and batch, to show you the right posts and drives.</li>

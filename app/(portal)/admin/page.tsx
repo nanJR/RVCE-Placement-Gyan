@@ -27,16 +27,16 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   return (
     <>
       <PageTitle eyebrow="Admin" title="Placement" mark="cell" lead="Review posts before they go live, add drives from JDs, and choose which programmes are open." />
-      <nav aria-label="Admin sections" className="mb-6 flex gap-1 overflow-x-auto border-b-2 border-line">
+      <nav aria-label="Admin sections" className="mb-6 flex w-fit max-w-full gap-0.5 overflow-x-auto rounded-full bg-surface-2 p-1">
         {TABS.map((t) => (
           <Link
             key={t.id}
             href={`/admin?tab=${t.id}`}
             aria-current={tab === t.id ? "page" : undefined}
-            className={cx("-mb-[2px] shrink-0 whitespace-nowrap rounded-t-lg border-2 px-3 py-2 text-sm font-semibold sm:px-4", tab === t.id ? "border-line border-b-bg bg-bg" : "border-transparent text-muted hover:text-ink")}
+            className={cx("shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-sm", tab === t.id ? "bg-surface font-semibold text-primary shadow-flat" : "text-muted hover:text-ink")}
           >
             {t.label}
-            {t.id === "review" && pending.length > 0 && <span className="ml-2 rounded bg-ink px-1.5 font-mono text-xs text-bg">{pending.length}</span>}
+            {t.id === "review" && pending.length > 0 && <span className="ml-2 rounded-full bg-primary px-1.5 font-mono text-xs text-on-primary">{pending.length}</span>}
           </Link>
         ))}
       </nav>
@@ -69,7 +69,7 @@ function Queue({ posts }: { posts: Post[] }) {
             {p.flags.length > 0 ? (
               <ul className="mt-3 space-y-2">
                 {p.flags.map((f, i) => (
-                  <li key={i} className="tone-amber flex gap-2.5 rounded-lg border-2 border-line bg-[var(--t-fill)] p-3 text-sm text-[var(--t-on)]">
+                  <li key={i} className="tone-amber flex gap-2.5 rounded-lg border border-line bg-[var(--t-fill)] p-3 text-sm text-[var(--t-on)]">
                     <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0" />
                     <span><b>AI flag in {f.section === "any" ? "post" : SECTION_LABELS[f.section].toLowerCase()}:</b> <q>{f.quote}</q>. {f.suggestion}</span>
                   </li>
@@ -81,7 +81,7 @@ function Queue({ posts }: { posts: Post[] }) {
 
             <details className="mt-3">
               <summary className="cursor-pointer text-sm font-semibold underline decoration-2 underline-offset-4">Read the post</summary>
-              <div className="mt-3 space-y-3 border-l-2 border-line-soft pl-4 text-sm">
+              <div className="mt-3 space-y-3 border-l border-line-soft pl-4 text-sm">
                 {SECTION_KEYS.filter((k) => p.sections[k]).map((k) => (
                   <div key={k}>
                     <p className="font-semibold">{SECTION_LABELS[k]}</p>

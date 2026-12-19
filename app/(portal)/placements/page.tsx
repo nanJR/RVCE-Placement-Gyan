@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Check, Trash2 } from "lucide-react";
+import { Check, CircleCheckBig, ListChecks, Send, Trash2, TrendingUp } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { applications, fmtDate, getProfile, publishedDrives, RESUME_DAYS } from "@/lib/placements";
 import { rankDrives, type FitResult } from "@/lib/scoring";
 import { programmeName } from "@/lib/programmes";
-import { AiNote, Button, Card, Empty, PageTitle, Tag, categoryTone, type Tone } from "@/components/ui";
+import { AiNote, Button, Card, Empty, PageTitle, StatTile, Tag, categoryTone, type Tone } from "@/components/ui";
 import { ScoreBar, bandTone } from "@/components/fit";
 import { UploadForm } from "./UploadForm";
 import { removeResume } from "./actions";
@@ -59,7 +59,14 @@ export default async function PlacementsPage() {
         lead={`${drives.length} on-campus drives, eligibility first, then fit.`}
       />
 
-      <Card className="mb-8 grid grid-cols-1 gap-5 p-5 md:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StatTile icon={ListChecks} tone="indigo" value={`${eligible.length}/${ranked.length}`} label="Eligible drives" />
+        <StatTile icon={CircleCheckBig} tone="green" value={eligible.filter((r) => r.fit.band === "Strong fit").length} label="Strong fits" />
+        <StatTile icon={TrendingUp} tone="teal" value={eligible[0]?.fit.score ?? "None"} label={eligible[0] ? `Best: ${eligible[0].drive.company}` : "Best score"} />
+        <StatTile icon={Send} tone="plum" value={appliedIds.size} label="Applied" />
+      </div>
+
+      <Card className="mb-6 grid grid-cols-1 gap-5 p-5 md:grid-cols-[minmax(0,1fr)_300px]">
         <div>
           <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
             <h2 className="font-display text-lg font-bold">{stored.file_name}</h2>
@@ -76,7 +83,7 @@ export default async function PlacementsPage() {
           <SkillRow label="Listed only" tone="gray" skills={byType("listed").map((s) => s.name)} />
           <div className="mt-3"><AiNote method={stored.method} /></div>
         </div>
-        <div className="space-y-3 md:border-l-2 md:border-line-soft md:pl-5">
+        <div className="space-y-3 md:border-l md:border-line-soft md:pl-5">
           <UploadForm compact />
           <form action={removeResume}>
             <Button variant="quiet" className="min-h-9 px-3 text-sm">
@@ -94,7 +101,7 @@ export default async function PlacementsPage() {
         <ol className="space-y-3 md:hidden">
           {eligible.map(({ drive, fit }, i) => (
             <li key={drive.id}>
-              <Link prefetch={false} href={`/placements/${drive.id}`} className="press block rounded-xl border-2 border-line bg-surface p-4 shadow-flat">
+              <Link prefetch={false} href={`/placements/${drive.id}`} className="press block rounded-xl border border-line bg-surface p-4 shadow-flat">
                 <div className="mb-1 flex items-start justify-between gap-3">
                   <div>
                     <p className="font-semibold"><span className="mr-1.5 font-mono text-sm text-muted">{i + 1}</span>{drive.company}</p>
@@ -146,7 +153,7 @@ export default async function PlacementsPage() {
                     </td>
                     <td><ScoreBar score={fit.score} tone={bandTone(fit.band)} /></td>
                     <td className="text-right">
-                      <Link prefetch={false} href={`/placements/${drive.id}`} className="press inline-flex min-h-9 items-center rounded-lg border-2 border-line bg-surface px-3 text-sm font-semibold shadow-flat">
+                      <Link prefetch={false} href={`/placements/${drive.id}`} className="press inline-flex min-h-9 items-center rounded-lg border border-line bg-surface px-3 text-sm font-semibold shadow-flat">
                         Why
                       </Link>
                     </td>
@@ -162,7 +169,7 @@ export default async function PlacementsPage() {
       {notEligible.length > 0 && (
         <details className="group mt-8">
           <summary className="flex cursor-pointer list-none items-center gap-2 font-display text-lg font-bold">
-            <span className="grid size-6 place-items-center rounded-md border-2 border-line text-sm transition-transform group-open:rotate-90" aria-hidden>›</span>
+            <span className="grid size-6 place-items-center rounded-md border border-line text-sm transition-transform group-open:rotate-90" aria-hidden>›</span>
             Not eligible ({notEligible.length})
           </summary>
           <ul className="mt-3 grid gap-3 md:grid-cols-2">

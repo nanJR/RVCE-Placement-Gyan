@@ -11,9 +11,9 @@ export default async function PortalLayout({ children }: { children: React.React
   const user = await requireUser();
   const initials = user.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   return (
-    <>
-      <header className="sticky top-0 z-30 border-b-2 border-line bg-surface/95 backdrop-blur-sm">
-        <div className="grid h-16 grid-cols-[1fr_auto] items-center gap-4 px-4 md:px-6 lg:grid-cols-[1fr_auto_1fr]">
+    <div className="flex min-h-dvh flex-col">
+      <header className="sticky top-0 z-30 border-b border-t-4 border-line border-t-primary bg-surface/90 backdrop-blur">
+        <div className="mx-auto grid h-[4.25rem] max-w-[1440px] grid-cols-[1fr_auto] items-center gap-2 px-3 sm:gap-4 sm:px-4 md:px-6 lg:grid-cols-[1fr_auto_1fr]">
           <Link href="/" className="justify-self-start rounded-lg">
             <Logo />
           </Link>
@@ -21,10 +21,10 @@ export default async function PortalLayout({ children }: { children: React.React
           <div className="flex items-center gap-2 justify-self-end">
             <ThemeToggle />
             <details className="relative">
-              <summary className="press grid size-10 cursor-pointer list-none place-items-center rounded-lg border-2 border-line bg-[var(--indigo-fill)] font-mono text-sm font-semibold text-[var(--indigo-on)] shadow-flat" aria-label="Account">
+              <summary className="press grid size-10 cursor-pointer list-none place-items-center rounded-full border border-line bg-primary-soft text-sm font-semibold text-primary" aria-label="Account">
                 {initials}
               </summary>
-              <div className="absolute right-0 mt-2 w-64 rounded-xl border-2 border-line bg-surface p-3 shadow-flat-lg">
+              <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-line bg-surface p-3 shadow-flat-lg">
                 <p className="font-semibold">{user.name}</p>
                 <p className="truncate text-sm text-muted">{user.email}</p>
                 <p className="mt-1 text-sm text-muted">
@@ -43,10 +43,10 @@ export default async function PortalLayout({ children }: { children: React.React
           </div>
         </div>
       </header>
-      <main id="main" className="mx-auto w-full max-w-6xl px-4 pb-28 pt-8 md:px-6 lg:pb-16">
+      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6 md:px-6 lg:pb-12">
         {children}
       </main>
-      <footer className="hidden border-t-2 border-line px-6 py-5 text-sm text-muted lg:block">
+      <footer className="hidden border-t border-line bg-surface/80 px-6 py-4 text-sm text-muted backdrop-blur lg:block">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3">
           <p>Placement Gyan is a student project for RVCE. Posts are written by seniors and checked by the placement cell before they appear.</p>
           <p className="font-mono text-xs">
@@ -55,6 +55,6 @@ export default async function PortalLayout({ children }: { children: React.React
         </div>
       </footer>
       <TabBar admin={user.role === "admin"} finalYear={isFinalYear(user)} />
-    </>
+    </div>
   );
 }

@@ -27,7 +27,7 @@ export function Coach({ run }: { run: () => Promise<CoachState> }) {
       <ol className="space-y-3">
         {state.tweaks?.map((t, i) => (
           <li key={i} className="flex gap-3">
-            <span className="grid size-6 shrink-0 place-items-center rounded-md border-2 border-line bg-[var(--mark)] font-mono text-xs font-bold text-ink">{i + 1}</span>
+            <span className="grid size-6 shrink-0 place-items-center rounded-md border border-transparent bg-primary-soft text-primary font-mono text-xs font-bold text-ink">{i + 1}</span>
             <div>
               <p className="font-semibold">{t.title}</p>
               <p className="text-sm text-muted">{t.detail}</p>

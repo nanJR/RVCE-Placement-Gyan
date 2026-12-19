@@ -137,7 +137,7 @@ export function WriteForm({ aiOn, defaultProgramme, programmes, userName }: { ai
             <legend className="mb-1.5 text-sm font-semibold">Show as</legend>
             <div className="flex flex-wrap gap-2">
               {[false, true].map((anon) => (
-                <label key={String(anon)} className={cx("flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border-2 px-3 text-sm font-semibold", form.anonymous === anon ? "border-line bg-[var(--mark)] text-ink" : "border-line-soft")}>
+                <label key={String(anon)} className={cx("flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border px-3 text-sm font-semibold", form.anonymous === anon ? "border-transparent bg-primary-soft text-primary" : "border-line-soft")}>
                   <input type="radio" name="anon" className="sr-only" checked={form.anonymous === anon} onChange={() => set("anonymous", anon)} />
                   {anon ? "Anonymous" : userName}
                 </label>
@@ -158,7 +158,7 @@ export function WriteForm({ aiOn, defaultProgramme, programmes, userName }: { ai
                   <Textarea rows={k === "selection" ? 5 : 3} value={form.sections[k]} onChange={(e) => setSection(k, e.target.value)} placeholder={PLACEHOLDERS[k]} />
                 </Field>
                 {flagsFor(k).map((f, i) => (
-                  <div key={i} role="alert" className="tone-amber mt-2 flex gap-2.5 rounded-lg border-2 border-line bg-[var(--t-fill)] p-3 text-sm text-[var(--t-on)]">
+                  <div key={i} role="alert" className="tone-amber mt-2 flex gap-2.5 rounded-lg border border-line bg-[var(--t-fill)] p-3 text-sm text-[var(--t-on)]">
                     <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0" />
                     <div>
                       <p className="font-semibold">{FLAG_LABEL[f.kind]}: <q>{f.quote}</q></p>
@@ -176,7 +176,7 @@ export function WriteForm({ aiOn, defaultProgramme, programmes, userName }: { ai
             </p>
           )}
           {flags && flags.length > 0 && (
-            <div className="mt-5 flex items-center justify-between gap-3 border-t-2 border-line-soft pt-4">
+            <div className="mt-5 flex items-center justify-between gap-3 border-t border-line-soft pt-4">
               <AiNote method={flagMethod}> · {flags.length} {flags.length === 1 ? "thing" : "things"} to fix</AiNote>
             </div>
           )}

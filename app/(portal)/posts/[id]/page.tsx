@@ -32,7 +32,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
           <ArrowLeft aria-hidden className="size-4" /> All posts
         </Link>
         {post.status !== "published" && (
-          <p className="tone-amber mb-4 rounded-lg border-2 border-line bg-[var(--t-fill)] px-4 py-2 text-sm font-semibold text-[var(--t-on)]">
+          <p className="tone-amber mb-4 rounded-lg border border-line bg-[var(--t-fill)] px-4 py-2 text-sm font-semibold text-[var(--t-on)]">
             This post is {post.status === "pending" ? "waiting for review" : "rejected"} and is visible only to the placement cell.
           </p>
         )}
@@ -42,7 +42,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
         </div>
         <h1 className="text-[2rem] font-bold leading-tight md:text-[2.4rem]">{post.company}</h1>
 
-        <dl className="mt-5 grid gap-px overflow-hidden rounded-xl border-2 border-line bg-line-soft shadow-flat sm:grid-cols-2">
+        <dl className="mt-5 grid gap-px overflow-hidden rounded-xl border border-line bg-line-soft shadow-flat sm:grid-cols-2">
           {facts.map((f) => (
             <div key={f.label} className="flex items-start gap-3 bg-surface p-3.5">
               <f.icon aria-hidden className="mt-0.5 size-[18px] shrink-0 text-muted" />
@@ -54,11 +54,11 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
           ))}
         </dl>
 
-        <div className="mt-8 space-y-7">
+        <div className="mt-5 space-y-7 rounded-2xl border border-line bg-surface p-6 shadow-flat md:p-8">
           {SECTION_KEYS.filter((k) => post.sections[k]?.trim()).map((k) => (
             <section key={k} aria-labelledby={`s-${k}`}>
               <h2 id={`s-${k}`} className="mb-2 flex items-center gap-3 text-lg font-bold">
-                <span className="h-[2px] w-5 bg-line" aria-hidden />
+                <span className="h-5 w-1 rounded-full bg-primary" aria-hidden />
                 {SECTION_LABELS[k]}
               </h2>
               <div className="prose-post max-w-[68ch] text-[1.02rem] leading-relaxed">
@@ -71,7 +71,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
         </div>
       </article>
 
-      <aside className="space-y-4 lg:pt-12">
+      <aside className="space-y-4 lg:pt-10">
         {isFinalYear(user) && (
         <Card className="p-4">
           <h2 className="mb-1 font-display font-bold">Applying to {post.company}?</h2>

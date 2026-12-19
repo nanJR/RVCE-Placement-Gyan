@@ -31,7 +31,7 @@ export function JdForm({ aiOn, programmes }: { aiOn: boolean; programmes: { code
           <div className="flex flex-wrap items-center gap-3">
             <label className="block min-w-0 max-w-full text-sm">
               <span className="mr-2 font-semibold">or a PDF</span>
-              <input type="file" name="file" accept="application/pdf,.pdf" className="block max-w-full text-sm file:mr-2 file:rounded-md file:border-2 file:border-line file:bg-surface file:px-3 file:py-1.5 file:font-semibold" />
+              <input type="file" name="file" accept="application/pdf,.pdf" className="block max-w-full text-sm file:mr-2 file:rounded-md file:border file:border-line file:bg-surface file:px-3 file:py-1.5 file:font-semibold" />
             </label>
           </div>
           <Button type="submit" variant="secondary" disabled={reading}>

@@ -13,11 +13,11 @@ export function UploadForm({ compact = false }: { compact?: boolean }) {
     <form action={action} className={cx(!compact && "space-y-4")}>
       <label
         className={cx(
-          "flex cursor-pointer items-center gap-4 rounded-xl border-2 border-dashed border-line bg-surface-2 transition-colors hover:bg-surface",
+          "flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-line bg-surface-2 transition-colors hover:bg-surface",
           compact ? "px-4 py-3" : "px-5 py-6",
         )}
       >
-        <span className="grid size-11 shrink-0 place-items-center rounded-lg border-2 border-line bg-surface shadow-flat">
+        <span className="grid size-11 shrink-0 place-items-center rounded-lg border border-line bg-surface shadow-flat">
           <FileUp aria-hidden className="size-5" />
         </span>
         <span className="min-w-0">

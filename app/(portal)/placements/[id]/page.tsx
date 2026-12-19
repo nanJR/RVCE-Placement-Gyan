@@ -64,7 +64,7 @@ export default async function FitDetailPage({ params }: { params: Promise<{ id: 
             <h2 className="mb-3 font-display text-lg font-bold">Eligibility</h2>
             <ul className="grid gap-2 sm:grid-cols-3">
               {fit.checks.map((c) => (
-                <li key={c.label} className={cx("rounded-lg border-2 p-3", c.ok === false ? "tone-rose border-line bg-[var(--t-fill)] text-[var(--t-on)]" : c.ok === null ? "tone-amber border-line bg-[var(--t-fill)] text-[var(--t-on)]" : "border-line-soft")}>
+                <li key={c.label} className={cx("rounded-lg border p-3", c.ok === false ? "tone-rose border-line bg-[var(--t-fill)] text-[var(--t-on)]" : c.ok === null ? "tone-amber border-line bg-[var(--t-fill)] text-[var(--t-on)]" : "border-line-soft")}>
                   <p className="flex items-center gap-1.5 font-semibold">
                     {c.ok === true ? <Check aria-hidden className="size-4 text-[var(--green)]" /> : c.ok === false ? <X aria-hidden className="size-4" /> : <CircleDashed aria-hidden className="size-4" />}
                     {c.label}
@@ -97,7 +97,7 @@ export default async function FitDetailPage({ params }: { params: Promise<{ id: 
               {breakdown.map((b) => (
                 <li key={b.label} className="grid grid-cols-[minmax(0,1fr)_120px_56px] items-center gap-3 text-sm">
                   <span>{b.label} <span className="font-mono text-xs text-muted">×{b.weight}</span></span>
-                  <span className="h-2.5 overflow-hidden rounded-sm border-[1.5px] border-line bg-surface-2"><span className="block h-full bg-ink" style={{ width: `${Math.round(b.value * 100)}%` }} /></span>
+                  <span className="h-2.5 overflow-hidden rounded-full border-0 bg-surface-2"><span className="block h-full rounded-full bg-primary" style={{ width: `${Math.round(b.value * 100)}%` }} /></span>
                   <span className="text-right font-mono font-semibold">{Math.round(b.value * b.weight * 100)}</span>
                 </li>
               ))}

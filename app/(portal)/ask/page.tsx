@@ -35,7 +35,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
         {!q && (
           <div className="mt-4 flex flex-wrap gap-2">
             {EXAMPLES.map((e) => (
-              <Link prefetch={false} key={e} href={`/ask?q=${encodeURIComponent(e)}`} className="rounded-lg border-2 border-line-soft px-3 py-1.5 text-sm hover:border-line">
+              <Link prefetch={false} key={e} href={`/ask?q=${encodeURIComponent(e)}`} className="rounded-lg border border-line-soft px-3 py-1.5 text-sm hover:border-line">
                 {e}
               </Link>
             ))}
@@ -65,13 +65,13 @@ async function AnswerBlock({ q }: { q: string }) {
       <Card className="p-5 md:p-6">
         {answer ? (
           <>
-            {!answer.covered && <p className="tone-amber mb-4 rounded-lg border-2 border-line bg-[var(--t-fill)] px-3 py-2 text-sm font-semibold text-[var(--t-on)]">The posts only partly answer this.</p>}
+            {!answer.covered && <p className="tone-amber mb-4 rounded-lg border border-line bg-[var(--t-fill)] px-3 py-2 text-sm font-semibold text-[var(--t-on)]">The posts only partly answer this.</p>}
             <div className="space-y-3 text-[1.02rem] leading-relaxed">
               {answer.paragraphs.map((p, i) => (
                 <p key={i}>
                   {p.text}{" "}
                   {p.post_ids.map((id) => (
-                    <Link prefetch={false} key={id} href={`/posts/${id}`} className="mx-0.5 inline-grid h-5 min-w-5 place-items-center rounded border-[1.5px] border-line bg-[var(--mark)] px-1 align-[2px] font-mono text-[0.7rem] font-bold text-ink" aria-label={`Source ${num.get(id)}`}>
+                    <Link prefetch={false} key={id} href={`/posts/${id}`} className="mx-0.5 inline-grid h-5 min-w-5 place-items-center rounded border-0 bg-primary-soft text-primary px-1 align-[2px] font-mono text-[0.7rem] font-bold text-ink" aria-label={`Source ${num.get(id)}`}>
                       {num.get(id)}
                     </Link>
                   ))}
@@ -88,7 +88,7 @@ async function AnswerBlock({ q }: { q: string }) {
                 const passage = bestPassage(p.sections, q);
                 return (
                   <li key={p.id} className="flex gap-3">
-                    <span className="grid size-6 shrink-0 place-items-center rounded border-[1.5px] border-line bg-[var(--mark)] font-mono text-xs font-bold text-ink">{num.get(p.id)}</span>
+                    <span className="grid size-6 shrink-0 place-items-center rounded border-0 bg-primary-soft text-primary font-mono text-xs font-bold text-ink">{num.get(p.id)}</span>
                     <div>
                       <p className="text-sm font-semibold">{p.company} · {SECTION_LABELS[passage.key]}</p>
                       <p className="text-muted">{passage.text}</p>
@@ -106,8 +106,8 @@ async function AnswerBlock({ q }: { q: string }) {
         <ol className="space-y-2">
           {sources.map((p) => (
             <li key={p.id}>
-              <Link prefetch={false} href={`/posts/${p.id}`} className="press flex gap-3 rounded-xl border-2 border-line bg-surface p-3 shadow-flat">
-                <span className="grid size-6 shrink-0 place-items-center rounded border-[1.5px] border-line bg-[var(--mark)] font-mono text-xs font-bold">{num.get(p.id)}</span>
+              <Link prefetch={false} href={`/posts/${p.id}`} className="press flex gap-3 rounded-xl border border-line bg-surface p-3 shadow-flat">
+                <span className="grid size-6 shrink-0 place-items-center rounded border-0 bg-primary-soft text-primary font-mono text-xs font-bold">{num.get(p.id)}</span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between gap-2">
                     <span className="truncate font-semibold">{p.company}</span>

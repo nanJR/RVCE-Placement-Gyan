@@ -11,7 +11,7 @@ export function Card({ tone, className, children, as: Tag = "div", ...rest }: { 
   return (
     <Tag
       {...(rest as object)}
-      className={cx("relative rounded-xl border-2 border-line bg-surface shadow-flat", tone && `tone-${tone} border-t-[6px] border-t-[var(--t-solid)]`, className)}
+      className={cx("relative rounded-2xl border border-line bg-surface shadow-flat", tone && `tone-${tone} border-t-4 border-t-[var(--t-solid)]`, className)}
     >
       {children}
     </Tag>
@@ -20,19 +20,19 @@ export function Card({ tone, className, children, as: Tag = "div", ...rest }: { 
 
 export function Tag({ tone = "gray", children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
   return (
-    <span className={cx(`tone-${tone} inline-flex items-center gap-1 whitespace-nowrap rounded-md border-[1.5px] border-line bg-[var(--t-fill)] px-2 py-0.5 text-xs font-semibold text-[var(--t-on)]`, className)}>
+    <span className={cx(`tone-${tone} inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[var(--t-fill)] px-2.5 py-0.5 text-xs font-semibold text-[var(--t-on)]`, className)}>
       {children}
     </span>
   );
 }
 
 type BtnVariant = "primary" | "secondary" | "quiet" | "danger";
-const btnBase = "press inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 px-4 text-[0.95rem] font-semibold shadow-flat disabled:pointer-events-none disabled:opacity-55";
+const btnBase = "press inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-4 text-[0.95rem] font-semibold shadow-flat disabled:pointer-events-none disabled:opacity-55";
 const btnVariants: Record<BtnVariant, string> = {
-  primary: "border-line bg-primary text-on-primary",
+  primary: "border-transparent bg-primary text-on-primary",
   secondary: "border-line bg-surface text-ink",
-  quiet: "border-line-soft bg-transparent text-ink shadow-none",
-  danger: "tone-rose border-line bg-[var(--t-fill)] text-[var(--t-on)]",
+  quiet: "border-transparent bg-transparent text-ink shadow-none hover:bg-surface-2",
+  danger: "tone-rose border-transparent bg-[var(--t-fill)] text-[var(--t-on)]",
 };
 
 export function Button({ variant = "primary", className, ...rest }: { variant?: BtnVariant } & ComponentProps<"button">) {
@@ -50,10 +50,10 @@ export function ButtonLink({ variant = "primary", className, href, children, ...
 /** Page heading. Put the highlighted word in `mark`, e.g. title="Senior" mark="Gyan". */
 export function PageTitle({ eyebrow, title, mark, after, lead, action }: { eyebrow?: string; title?: string; mark: string; after?: string; lead?: ReactNode; action?: ReactNode }) {
   return (
-    <header className="mb-7 flex flex-wrap items-end justify-between gap-4">
+    <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="max-w-3xl">
         {eyebrow && <p className="mb-1.5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted">{eyebrow}</p>}
-        <h1 className="text-[2rem] font-bold leading-tight md:text-[2.5rem]">
+        <h1 className="text-[1.9rem] font-bold leading-tight tracking-tight md:text-[2.25rem]">
           {title && <>{title} </>}
           <span className="hl">{mark}</span>
           {after && <> {after}</>}
@@ -65,7 +65,7 @@ export function PageTitle({ eyebrow, title, mark, after, lead, action }: { eyebr
   );
 }
 
-const fieldCls = "min-h-11 w-full rounded-lg border-2 border-line bg-surface px-3 text-ink placeholder:text-muted/80";
+const fieldCls = "min-h-11 w-full rounded-xl border border-line-strong bg-surface px-3 text-ink placeholder:text-muted/80 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/25";
 
 export function Input(props: ComponentProps<"input">) {
   return <input {...props} className={cx(fieldCls, props.className)} />;
@@ -106,9 +106,24 @@ export function AiNote({ method, children }: { method: "ai" | "rules"; children?
 
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="rounded-xl border-2 border-dashed border-line-soft px-6 py-10 text-center">
+    <div className="rounded-2xl border border-dashed border-line-strong bg-surface/80 px-6 py-10 text-center">
       <p className="font-display text-lg font-semibold">{title}</p>
       {children && <div className="mt-1 text-muted">{children}</div>}
+    </div>
+  );
+}
+
+/** A small headline number with an icon, used in the row under page titles. */
+export function StatTile({ icon: Icon, tone, value, label }: { icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>; tone: Tone; value: ReactNode; label: string }) {
+  return (
+    <div className={cx(`tone-${tone}`, "flex items-center gap-3 rounded-2xl border border-line bg-surface p-3.5 shadow-flat")}>
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--t-fill)] text-[var(--t-on)]">
+        <Icon aria-hidden className="size-5" />
+      </span>
+      <div className="min-w-0">
+        <p className="text-xl font-bold leading-tight tracking-tight">{value}</p>
+        <p className="truncate text-xs text-muted">{label}</p>
+      </div>
     </div>
   );
 }

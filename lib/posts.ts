@@ -51,6 +51,16 @@ export async function searchPosts(f: PostFilters) {
 
 export const getPost = (id: number) => one<Post>(`${SELECT} where p.id = $1`, [id]);
 
+/** Headline numbers for the top of Gyan: published posts, companies covered, newest year. */
+export async function gyanStats() {
+  const row = await one<{ posts: number; companies: number; latest: number | null; internships: number }>(
+    `select count(*)::int as posts, count(distinct lower(company))::int as companies, max(year)::int as latest,
+            count(*) filter (where category = 'Internship')::int as internships
+       from posts where status = 'published'`,
+  );
+  return row ?? { posts: 0, companies: 0, latest: null, internships: 0 };
+}
+
 export async function postYears() {
   return (await query<{ year: number }>("select distinct year from posts where status = 'published' order by year desc")).map((r) => r.year);
 }

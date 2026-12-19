@@ -27,7 +27,7 @@ export function NavLinks(props: NavProps) {
   return (
     <>
       {/* Desktop: pills in the header */}
-      <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+      <nav aria-label="Main" className="hidden items-center gap-0.5 rounded-full bg-surface-2 p-1 lg:flex">
         {links.map((l) => {
           const active = l.match(path);
           return (
@@ -36,8 +36,8 @@ export function NavLinks(props: NavProps) {
               href={l.href}
               aria-current={active ? "page" : undefined}
               className={cx(
-                "rounded-lg border-2 px-3 py-1.5 text-[0.93rem] font-semibold transition-colors",
-                active ? "border-line bg-ink text-bg" : "border-transparent text-ink hover:border-line-soft",
+                "whitespace-nowrap rounded-full px-4 py-1.5 text-[0.9rem] transition-colors",
+                active ? "bg-surface font-semibold text-primary shadow-flat" : "text-muted hover:text-ink",
               )}
             >
               {l.label}
@@ -56,15 +56,15 @@ export function TabBar(props: NavProps) {
   const links = linksFor(props);
   return (
     /* Phones and tablets: a bottom tab bar, within thumb reach */
-      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 backdrop-blur pb-[env(safe-area-inset-bottom)] lg:hidden">
         <ul className="mx-auto flex max-w-xl">
           {links.map((l) => {
             const active = l.match(path);
             const Icon = l.icon;
             return (
               <li key={l.href} className="flex-1">
-                <Link href={l.href} aria-current={active ? "page" : undefined} className={cx("flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold", active ? "text-ink" : "text-muted")}>
-                  <span className={cx("grid h-7 w-12 place-items-center rounded-md border-2", active ? "border-line bg-[var(--mark)]" : "border-transparent")}>
+                <Link href={l.href} aria-current={active ? "page" : undefined} className={cx("flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold", active ? "text-primary" : "text-muted")}>
+                  <span className={cx("grid h-7 w-12 place-items-center rounded-full", active ? "bg-primary-soft" : "")}>
                     <Icon aria-hidden className="size-[18px]" />
                   </span>
                   {l.short ?? l.label}

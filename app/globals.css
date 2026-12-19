@@ -3,59 +3,66 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------- Tokens ----------
-   Warm paper surfaces, ink outlines and flat offset shadows.
-   Five tones, each with one meaning everywhere:
+   White cards on a cool light-grey page, thin borders, one strong blue for actions,
+   and a faint doodle pattern of placement things behind everything.
+   Tones, each with one meaning everywhere:
      indigo = Placement      plum  = Internship
      green  = met / strong   teal  = good fit
      amber  = partial / stretch / warning
      rose   = missing / not eligible / flagged
    Each tone has: solid (shapes, borders), fill (tag and card backgrounds),
-   on (text placed on fill). Text never sits on a solid colour. */
+   on (text placed on fill). */
 :root {
-  --bg: #f4f0e6;
-  --surface: #fffdf7;
-  --surface-2: #ece6d8;
-  --ink: #1d1b24;
-  --muted: #55505e;
-  --line: #1d1b24;
-  --line-soft: #cbc2b1;
-  --shadow: rgba(29, 27, 36, 0.2);
-  --focus: #4338ca;
-  --primary: #3f37c9;
+  --bg: #f3f5fa;
+  --surface: #ffffff;
+  --surface-2: #eef1f7;
+  --ink: #141a2b;
+  --muted: #5a6275;
+  --line: #e0e4ee;
+  --line-soft: #e9ecf3;
+  --line-strong: #c9cfdc;
+  --shadow: rgba(20, 26, 43, 0.06);
+  --focus: #3b5bdb;
+  --primary: #2f4fd0;
+  --primary-soft: #e8edfd;
   --on-primary: #ffffff;
-  --mark: #f6d36b; /* highlighter */
+  --mark: #2f4fd0;
+  --watermark: url("/watermark-light.svg");
 
-  --indigo: #4f46e5; --indigo-fill: #e1e0fb; --indigo-on: #2c2690;
-  --teal: #0f8f84;   --teal-fill: #cdebe6;   --teal-on: #0a4b45;
-  --plum: #9b3d8c;   --plum-fill: #f1d9ec;   --plum-on: #5c1d52;
-  --green: #2f8f3a;  --green-fill: #d6ecd2;  --green-on: #1d5320;
-  --amber: #c98a06;  --amber-fill: #f8e6b4;  --amber-on: #5f4100;
-  --rose: #c43c4f;   --rose-fill: #f7d5d8;   --rose-on: #7a1a28;
-  --gray-fill: #e6e1d6; --gray-on: #3f3b46;
+  --indigo: #3b5bdb; --indigo-fill: #e6ebfd; --indigo-on: #233a9e;
+  --teal: #0f8f84;   --teal-fill: #dff3f0;   --teal-on: #0a4b45;
+  --plum: #9b3d8c;   --plum-fill: #f6e4f2;   --plum-on: #6a2160;
+  --green: #22874a;  --green-fill: #e3f3e8;  --green-on: #17592f;
+  --amber: #c27c0e;  --amber-fill: #fdf0d6;  --amber-on: #6b4300;
+  --rose: #c43c4f;   --rose-fill: #fce6e8;   --rose-on: #8a1f2e;
+  --gray-fill: #eef1f6; --gray-on: #424a5c;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #16151b;
-  --surface: #201f27;
-  --surface-2: #2a2932;
-  --ink: #ece9f1;
-  --muted: #b8b3c2;
-  --line: #8c8797;
-  --line-soft: #3b3945;
-  --shadow: rgba(0, 0, 0, 0.6);
-  --focus: #b4b0ff;
-  --primary: #b4b0ff;
-  --on-primary: #1d1866;
-  --mark: rgba(246, 211, 107, 0.38);
+  --bg: #0e1220;
+  --surface: #161b2c;
+  --surface-2: #1d2337;
+  --ink: #e6e9f2;
+  --muted: #9aa3b8;
+  --line: #283048;
+  --line-soft: #222a40;
+  --line-strong: #3a4462;
+  --shadow: rgba(0, 0, 0, 0.35);
+  --focus: #8ea2ff;
+  --primary: #7f95ff;
+  --primary-soft: #1e2850;
+  --on-primary: #0b1233;
+  --mark: #8ea2ff;
+  --watermark: url("/watermark-dark.svg");
 
-  --indigo-fill: #bdbaff; --indigo-on: #1d1866;
-  --teal-fill: #9fdcd3;   --teal-on: #06352f;
-  --plum-fill: #e8b9df;   --plum-on: #3d0f36;
-  --green-fill: #aedba7;  --green-on: #12391a;
-  --amber-fill: #f3d48a;  --amber-on: #3f2c00;
-  --rose-fill: #f2b5bd;   --rose-on: #5a1019;
-  --gray-fill: #3b3945;   --gray-on: #e2dfe8;
+  --indigo: #8ea2ff; --indigo-fill: #222c57; --indigo-on: #c9d3ff;
+  --teal: #4fc9bc;   --teal-fill: #123a37;   --teal-on: #a6ece4;
+  --plum: #d98bcb;   --plum-fill: #3a1d36;   --plum-on: #f2c8ea;
+  --green: #5fcf8a;  --green-fill: #143723;  --green-on: #b4ecc8;
+  --amber: #f0b14a;  --amber-fill: #3a2b12;  --amber-on: #f8dca6;
+  --rose: #f07a89;   --rose-fill: #3e1a20;   --rose-on: #f8c3ca;
+  --gray-fill: #242b41; --gray-on: #cdd3e1;
   color-scheme: dark;
 }
 
@@ -67,13 +74,15 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-line-soft: var(--line-soft);
+  --color-line-strong: var(--line-strong);
+  --color-primary-soft: var(--primary-soft);
   --color-primary: var(--primary);
   --color-on-primary: var(--on-primary);
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-code), ui-monospace, monospace;
-  --shadow-flat: 3px 3px 0 0 var(--shadow);
-  --shadow-flat-lg: 5px 5px 0 0 var(--shadow);
+  --shadow-flat: 0 1px 2px 0 var(--shadow);
+  --shadow-flat-lg: 0 1px 3px 0 var(--shadow), 0 8px 24px -8px var(--shadow);
 }
 
 .tone-indigo { --t-solid: var(--indigo); --t-fill: var(--indigo-fill); --t-on: var(--indigo-on); }
@@ -85,29 +94,24 @@
 .tone-gray   { --t-solid: var(--line-soft); --t-fill: var(--gray-fill); --t-on: var(--gray-on); }
 
 html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+/* The doodle pattern: fixed, so it stays put while the cards scroll over it. */
+body { background-image: var(--watermark); background-size: 380px; background-attachment: fixed; }
 body { font-family: var(--font-sans); font-size: 0.975rem; line-height: 1.55; }
-h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.015em; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
 
-/* The signature: a highlighter stroke behind one word of each page title. */
-.hl {
-  background-image: linear-gradient(100deg, transparent 0.15em, var(--mark) 0.2em, var(--mark) calc(100% - 0.2em), transparent calc(100% - 0.1em));
-  background-size: 100% 0.5em;
-  background-position: 0 88%;
-  background-repeat: no-repeat;
-  padding: 0 0.08em;
-  margin: 0 -0.08em;
-}
+/* One word of each page title in the action blue. */
+.hl { color: var(--mark); }
 
-/* Press feel for outlined controls: shadow shrinks as it's pushed down. */
-.press { transition: transform 0.15s ease, box-shadow 0.15s ease; }
-@media (hover: hover) { .press:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 0 var(--shadow); } }
-.press:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 0 var(--shadow); }
+/* Buttons and pressable cards: a quiet hover, a small press. */
+.press { transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, filter 0.15s ease; }
+@media (hover: hover) { .press:hover { filter: brightness(0.97); border-color: var(--line-strong); } }
+.press:active { transform: translateY(1px); }
 
 /* Data tables: dense, ruled, readable. */
 .data-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.925rem; }
-.data-table th { text-align: left; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 0.6rem 0.9rem; border-bottom: 2px solid var(--line); background: var(--surface-2); }
+.data-table th { text-align: left; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--line); background: var(--surface-2); }
 .data-table td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
 .data-table tbody tr:last-child td { border-bottom: 0; }
 .data-table tbody tr:hover td { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
@@ -121,5 +125,5 @@ summary::-webkit-details-marker { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-  .press:hover { transform: none; }
+  .press:active { transform: none; }
 }
