@@ -25,7 +25,7 @@ const DRAFT_SYSTEM = `A senior student pasted rough notes (often a chat message)
 
 Rules:
 - Keep the senior's own words and facts. Fix spelling and join broken lines, but do not add facts, advice or polish that is not in the notes.
-- Sections: selection = the rounds in order; preparation = what they studied or used; experience = how it went overall; advice = advice specific to this company; tips = general tips for placements.
+- Sections: selection = the rounds in order; preparation = what they studied or used; experience = how it went overall; advice = advice specific to this company; tips = general tips for the placement season, not about this company (handling pressure, rejections, health, staying motivated).
 - If the notes say nothing for a section, return an empty string for it.
 - Use null for company, role, location, category or year if the notes do not say.`;
 

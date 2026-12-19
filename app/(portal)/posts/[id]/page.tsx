@@ -59,7 +59,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
             <section key={k} aria-labelledby={`s-${k}`}>
               <h2 id={`s-${k}`} className="mb-2 flex items-center gap-3 text-lg font-bold">
                 <span className="h-5 w-1 rounded-full bg-primary" aria-hidden />
-                {SECTION_LABELS[k]}
+                {k === "tips" && post.category === "Internship" ? "General tips for the internship season" : SECTION_LABELS[k]}
               </h2>
               <div className="prose-post max-w-[68ch] text-[1.02rem] leading-relaxed">
                 {post.sections[k].split(/\n{2,}/).map((para, i) => (

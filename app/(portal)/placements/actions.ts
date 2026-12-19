@@ -21,7 +21,7 @@ export async function uploadResume(_prev: UploadState, formData: FormData): Prom
 
   if (formData.get("sample") === "1") {
     text = SAMPLE_RESUME;
-    fileName = "Sample_resume_IEM.pdf";
+    fileName = "Sample_resume.pdf";
   } else {
     const file = formData.get("resume");
     if (!(file instanceof File) || file.size === 0) return { error: "Choose a PDF to upload." };

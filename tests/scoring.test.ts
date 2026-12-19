@@ -93,16 +93,15 @@ test("hidden instructions in a resume don't add skills", () => {
 });
 
 test("evidence must really be on the resume", () => {
-  assert.ok(evidenceIsReal("Built a daily OEE tracker in Excel", SAMPLE_RESUME));
+  assert.ok(evidenceIsReal("Containerised a batch job with Docker", SAMPLE_RESUME));
   assert.ok(!evidenceIsReal("Led a Tableau migration", SAMPLE_RESUME));
 });
 
 test("rule parser reads the sample resume sensibly", () => {
-  const p = parseResumeWithRules(SAMPLE_RESUME, "IEM");
+  const p = parseResumeWithRules(SAMPLE_RESUME, "CSE");
   assert.equal(p.cgpa, 8.12);
-  const excel = p.skills.find((s) => s.name === "Excel");
-  assert.equal(excel?.type, "internship");
-  assert.equal(p.skills.find((s) => s.name === "Six Sigma")?.type, "certification");
+  assert.equal(p.skills.find((s) => s.name === "Java")?.type, "internship");
+  assert.equal(p.skills.find((s) => s.name === "Cloud")?.type, "certification");
 });
 
 test("skill aliases map onto canonical names", () => {

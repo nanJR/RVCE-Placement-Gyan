@@ -52,7 +52,7 @@ export function PageTitle({ eyebrow, title, mark, after, lead, action }: { eyebr
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="max-w-3xl">
-        {eyebrow && <p className="mb-1.5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted">{eyebrow}</p>}
+        {eyebrow && <p className="mb-2 text-base font-semibold uppercase tracking-[0.08em] text-primary md:text-lg">{eyebrow}</p>}
         <h1 className="text-[1.9rem] font-bold leading-tight tracking-tight md:text-[2.25rem]">
           {title && <>{title} </>}
           <span className="hl">{mark}</span>

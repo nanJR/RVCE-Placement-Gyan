@@ -22,9 +22,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const demo = demoLoginEnabled();
 
   const accounts = [
-    { value: "junior", icon: BookOpenText, tone: "indigo", title: "Junior", sub: "Read senior posts and ask questions", tag: "IEM · 2029" },
-    { value: "final", icon: Target, tone: "plum", title: "Final year", sub: "See which companies fit your resume", tag: "IEM · 2027" },
-    { value: "admin", icon: ShieldCheck, tone: "teal", title: "Placement cell", sub: "Review posts and add drives", tag: "admin" },
+    { value: "junior", icon: BookOpenText, tone: "indigo", title: "Junior", sub: "Read senior posts and ask questions" },
+    { value: "final", icon: Target, tone: "plum", title: "Final year", sub: "See which companies fit your resume" },
+    { value: "admin", icon: ShieldCheck, tone: "teal", title: "Placement cell", sub: "Review posts and add drives" },
   ] as const;
 
   return (
@@ -52,7 +52,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           {demo && (
             <form action={demoSignIn} className="flex flex-col gap-2">
               <p className="mb-1 text-xs font-medium text-muted">{googleConfigured() ? "Or try a demo account" : "Choose a demo account"}</p>
-              {accounts.map(({ value, icon: Icon, tone, title, sub, tag }) => (
+              {accounts.map(({ value, icon: Icon, tone, title, sub }) => (
                 <button
                   key={value}
                   name="account"
@@ -63,10 +63,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
                     <Icon aria-hidden className="size-5" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="flex items-center justify-between gap-2">
-                      <span className="font-semibold">{title}</span>
-                      <span className="font-mono text-[0.7rem] text-muted">{tag}</span>
-                    </span>
+                    <span className="block font-semibold">{title}</span>
                     <span className="block text-xs text-muted">{sub}</span>
                   </span>
                   <ChevronRight aria-hidden className="size-4 text-muted transition-transform group-hover:translate-x-0.5" />

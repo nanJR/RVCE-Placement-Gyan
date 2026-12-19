@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { BookOpenText, Briefcase, Building2, CalendarDays, Search } from "lucide-react";
-import { gyanStats, searchPosts, postYears, type PostFilters } from "@/lib/posts";
+import { Search } from "lucide-react";
+import { searchPosts, postYears, type PostFilters } from "@/lib/posts";
 import { PROGRAMMES } from "@/lib/programmes";
 import { currentUser, isFinalYear } from "@/lib/auth";
-import { Button, ButtonLink, Card, Empty, Input, PageTitle, Select, StatTile, Tag, categoryTone, cx } from "@/components/ui";
+import { Button, ButtonLink, Card, Empty, Input, PageTitle, Select, Tag, categoryTone, cx } from "@/components/ui";
 
 export const metadata = { title: "Gyan" };
 
@@ -14,7 +14,7 @@ export default async function GyanPage({ searchParams }: { searchParams: SP }) {
   const degree = sp.degree || "B.E.";
   const filters: PostFilters = { q: sp.q, category: sp.category, company: sp.company, year: sp.year, programme: sp.programme, name: sp.name, page: Number(sp.page) || 1 };
   const comingSoon = degree !== "B.E.";
-  const [result, years, user, stats] = await Promise.all([comingSoon ? null : searchPosts(filters), postYears(), currentUser(), gyanStats()]);
+  const [result, years, user] = await Promise.all([comingSoon ? null : searchPosts(filters), postYears(), currentUser()]);
   const live = PROGRAMMES.filter((p) => p.degree === "B.E.");
 
   const pageHref = (n: number) => {
@@ -33,12 +33,6 @@ export default async function GyanPage({ searchParams }: { searchParams: SP }) {
         action={user && isFinalYear(user) ? <ButtonLink href="/write" variant="secondary">Write a post</ButtonLink> : undefined}
       />
 
-      <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatTile icon={BookOpenText} tone="indigo" value={stats.posts} label="Senior posts" />
-        <StatTile icon={Building2} tone="teal" value={stats.companies} label="Companies" />
-        <StatTile icon={Briefcase} tone="plum" value={stats.internships} label="Internships" />
-        <StatTile icon={CalendarDays} tone="amber" value={stats.latest ?? "None"} label="Newest batch" />
-      </div>
 
       <Card className="mb-6 p-4 md:p-5">
         <form className="grid gap-3 md:grid-cols-2" role="search" aria-label="Filter posts">

@@ -12,7 +12,7 @@ const PLACEHOLDERS: Record<keyof Sections, string> = {
   preparation: "What you studied, which notes or books, how long.",
   experience: "How the rounds went, what they focused on.",
   advice: "What a junior should know about this company specifically.",
-  tips: "General placement tips.",
+  tips: "Not about this company: how you handled the pressure, rejections and the long season.",
 };
 
 const FLAG_LABEL: Record<Flag["kind"], string> = {
