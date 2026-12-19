@@ -14,7 +14,7 @@ export const maxDuration = 60;
 
 export default async function FitDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const id = Number((await params).id);
-  const user = await requireUser();
+  const user = await requireUser({ finalYear: true });
   const [stored, drive] = await Promise.all([getProfile(user.id), Number.isInteger(id) ? getDrive(id) : null]);
   if (!drive) notFound();
   if (!stored) redirect("/placements");

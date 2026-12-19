@@ -15,7 +15,7 @@ const MAX_BYTES = 4 * 1024 * 1024;
 export type UploadState = { error?: string };
 
 export async function uploadResume(_prev: UploadState, formData: FormData): Promise<UploadState> {
-  const user = await requireUser();
+  const user = await requireUser({ finalYear: true });
   let text: string;
   let fileName: string;
 
@@ -43,7 +43,7 @@ export async function uploadResume(_prev: UploadState, formData: FormData): Prom
 }
 
 export async function removeResume() {
-  const user = await requireUser();
+  const user = await requireUser({ finalYear: true });
   await deleteProfile(user.id);
   revalidatePath("/placements");
   redirect("/placements");
@@ -52,7 +52,7 @@ export async function removeResume() {
 export type CoachState = { tweaks?: Tweak[]; method?: "ai" | "rules"; error?: string };
 
 export async function coach(driveId: number): Promise<CoachState> {
-  const user = await requireUser();
+  const user = await requireUser({ finalYear: true });
   const [stored, drive] = await Promise.all([getProfile(user.id), getDrive(driveId)]);
   if (!stored || !drive) return { error: "Upload your resume first." };
   const fit = scoreDrive(stored.profile, drive, user.programme_code);
@@ -60,7 +60,7 @@ export async function coach(driveId: number): Promise<CoachState> {
 }
 
 export async function markApplied(driveId: number, formData: FormData) {
-  const user = await requireUser();
+  const user = await requireUser({ finalYear: true });
   const stored = await getProfile(user.id);
   if (!stored) return;
   if (formData.get("undo") === "1") {

@@ -70,12 +70,24 @@ export async function currentUser(): Promise<User | null> {
   }
 }
 
+/** The batch graduating this academic year (the year turns over in July). */
+export function graduatingBatch(now = new Date()) {
+  return now.getMonth() >= 6 ? now.getFullYear() + 1 : now.getFullYear();
+}
+
+/** Final-years (and the placement cell) get the placement tools; juniors read and ask. */
+export const isFinalYear = (u: Pick<User, "role" | "batch">) => u.role === "admin" || (u.batch != null && u.batch <= graduatingBatch());
+
+/** Where someone lands after signing in. */
+export const homeFor = (u: Pick<User, "role" | "batch">) => (u.role === "admin" ? "/admin" : isFinalYear(u) ? "/placements" : "/");
+
 /** For pages: signed in and has completed the first-visit consent step. */
-export async function requireUser(opts: { admin?: boolean } = {}): Promise<User> {
+export async function requireUser(opts: { admin?: boolean; finalYear?: boolean } = {}): Promise<User> {
   const user = await currentUser();
   if (!user) redirect("/login");
   if (!user.consent_at) redirect("/welcome");
   if (opts.admin && user.role !== "admin") redirect("/");
+  if (opts.finalYear && !isFinalYear(user)) redirect("/");
   return user;
 }
 

@@ -19,6 +19,7 @@ type SeedPost = {
 
 export const SEED_USERS = [
   { id: "demo-student", email: "demo.student@rvce.edu.in", name: "Demo Student", role: "student", programme_code: "IEM", batch: 2027 },
+  { id: "demo-junior", email: "demo.junior@rvce.edu.in", name: "Demo Junior", role: "student", programme_code: "IEM", batch: 2029 },
   { id: "demo-admin", email: "placement.cell@rvce.edu.in", name: "Placement Cell", role: "admin", programme_code: null, batch: null },
 ] as const;
 

@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { currentUser, demoLoginEnabled, googleConfigured, allowedDomain } from "@/lib/auth";
+import { currentUser, demoLoginEnabled, googleConfigured, allowedDomain, homeFor } from "@/lib/auth";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { demoSignIn } from "./actions";
@@ -15,7 +15,8 @@ const ERRORS: Record<string, string> = {
 };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  if (await currentUser()) redirect("/");
+  const signedIn = await currentUser();
+  if (signedIn) redirect(homeFor(signedIn));
   const { error } = await searchParams;
   const demo = demoLoginEnabled();
 
@@ -43,8 +44,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             <form action={demoSignIn} className="mt-5">
               <p className="mb-2 font-mono text-xs uppercase tracking-[0.12em] text-muted">Demo accounts</p>
               <div className="grid gap-2">
-                <button name="account" value="student" className="press flex min-h-12 items-center justify-between rounded-lg border-2 border-line bg-[var(--indigo-fill)] px-4 text-left font-semibold text-[var(--indigo-on)] shadow-flat">
-                  Final-year student <span className="font-mono text-xs font-medium">IEM · 2027</span>
+                <button name="account" value="junior" className="press flex min-h-12 items-center justify-between rounded-lg border-2 border-line bg-[var(--indigo-fill)] px-4 text-left font-semibold text-[var(--indigo-on)] shadow-flat">
+                  Junior <span className="font-mono text-xs font-medium">IEM · 2029</span>
+                </button>
+                <button name="account" value="final" className="press flex min-h-12 items-center justify-between rounded-lg border-2 border-line bg-[var(--plum-fill)] px-4 text-left font-semibold text-[var(--plum-on)] shadow-flat">
+                  Final year <span className="font-mono text-xs font-medium">IEM · 2027</span>
                 </button>
                 <button name="account" value="admin" className="press flex min-h-12 items-center justify-between rounded-lg border-2 border-line bg-[var(--teal-fill)] px-4 text-left font-semibold text-[var(--teal-on)] shadow-flat">
                   Placement cell <span className="font-mono text-xs font-medium">admin</span>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Briefcase, CalendarDays, GraduationCap, MapPin } from "lucide-react";
 import { getPost, postsForCompany } from "@/lib/posts";
-import { requireUser } from "@/lib/auth";
+import { isFinalYear, requireUser } from "@/lib/auth";
 import { SECTION_KEYS, SECTION_LABELS } from "@/lib/ai/post";
 import { Card, Tag, categoryTone } from "@/components/ui";
 
@@ -72,11 +72,13 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
       </article>
 
       <aside className="space-y-4 lg:pt-12">
+        {isFinalYear(user) && (
         <Card className="p-4">
           <h2 className="mb-1 font-display font-bold">Applying to {post.company}?</h2>
           <p className="mb-3 text-sm text-muted">Upload your resume once and see how you fit this company&apos;s current drive.</p>
           <Link href="/placements" className="text-sm font-semibold underline decoration-2 underline-offset-4">Check my fit</Link>
         </Card>
+        )}
         {others.length > 0 && (
           <Card className="p-4">
             <h2 className="mb-2 font-display font-bold">More from {post.company}</h2>

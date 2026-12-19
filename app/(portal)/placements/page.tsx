@@ -13,7 +13,7 @@ export const metadata = { title: "My placements" };
 export const maxDuration = 60;
 
 export default async function PlacementsPage() {
-  const user = await requireUser();
+  const user = await requireUser({ finalYear: true });
   const stored = await getProfile(user.id);
 
   if (!stored) {

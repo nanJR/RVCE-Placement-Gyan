@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { currentUser, setProfile } from "@/lib/auth";
+import { currentUser, homeFor, setProfile } from "@/lib/auth";
 import { PROGRAMMES } from "@/lib/programmes";
 
 export async function saveProfile(formData: FormData) {
@@ -13,5 +13,5 @@ export async function saveProfile(formData: FormData) {
   const valid = PROGRAMMES.some((p) => p.code === programme && p.status === "live") && batch >= 2020 && batch <= 2035;
   if (!valid || !consent) redirect("/welcome?error=1");
   await setProfile(user.id, programme, batch);
-  redirect("/");
+  redirect(homeFor({ role: user.role, batch }));
 }

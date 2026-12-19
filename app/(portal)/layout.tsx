@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LogOut } from "lucide-react";
-import { requireUser } from "@/lib/auth";
+import { isFinalYear, requireUser } from "@/lib/auth";
 import { isDemoDatabase } from "@/lib/db";
 import { aiEnabled } from "@/lib/ai/client";
 import { NavLinks, TabBar } from "@/components/Nav";
@@ -17,7 +17,7 @@ export default async function PortalLayout({ children }: { children: React.React
           <Link href="/" className="justify-self-start rounded-lg">
             <Logo />
           </Link>
-          <NavLinks admin={user.role === "admin"} />
+          <NavLinks admin={user.role === "admin"} finalYear={isFinalYear(user)} />
           <div className="flex items-center gap-2 justify-self-end">
             <ThemeToggle />
             <details className="relative">
@@ -28,7 +28,7 @@ export default async function PortalLayout({ children }: { children: React.React
                 <p className="font-semibold">{user.name}</p>
                 <p className="truncate text-sm text-muted">{user.email}</p>
                 <p className="mt-1 text-sm text-muted">
-                  {user.role === "admin" ? "Placement cell" : `${user.programme_code ?? ""} · Batch ${user.batch ?? ""}`}
+                  {user.role === "admin" ? "Placement cell" : `${user.programme_code ?? ""} · Batch ${user.batch ?? ""} · ${isFinalYear(user) ? "Final year" : "Junior"}`}
                 </p>
                 <div className="mt-3 flex gap-2 border-t border-line-soft pt-3">
                   <Link href="/welcome" className="rounded-md px-2 py-1 text-sm font-semibold hover:bg-surface-2">Profile</Link>
@@ -54,7 +54,7 @@ export default async function PortalLayout({ children }: { children: React.React
           </p>
         </div>
       </footer>
-      <TabBar admin={user.role === "admin"} />
+      <TabBar admin={user.role === "admin"} finalYear={isFinalYear(user)} />
     </>
   );
 }

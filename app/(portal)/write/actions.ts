@@ -6,7 +6,7 @@ import { PROGRAMMES } from "@/lib/programmes";
 import { checkConfidentiality, structureNotes, SECTION_KEYS, type Flag, type PostDraft, type Sections } from "@/lib/ai/post";
 
 export async function draftFromNotes(notes: string): Promise<{ draft?: PostDraft; error?: string }> {
-  await requireUser();
+  await requireUser({ finalYear: true });
   if (notes.trim().length < 40) return { error: "Paste a bit more: at least a few sentences about the rounds and your preparation." };
   if (notes.length > 12000) return { error: "That's very long. Paste the part about this one company." };
   const draft = await structureNotes(notes);
@@ -29,7 +29,7 @@ export type PostInput = {
 export type SubmitResult = { ok?: true; flags?: Flag[]; method?: "ai" | "rules"; error?: string };
 
 export async function submitPost(input: PostInput, sendAnyway: boolean): Promise<SubmitResult> {
-  const user = await requireUser();
+  const user = await requireUser({ finalYear: true });
   const company = input.company.trim();
   const role = input.role.trim();
   const sections = Object.fromEntries(SECTION_KEYS.map((k) => [k, (input.sections[k] ?? "").trim().slice(0, 6000)])) as Sections;

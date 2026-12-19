@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import { searchPosts, postYears, type PostFilters } from "@/lib/posts";
 import { PROGRAMMES } from "@/lib/programmes";
+import { currentUser, isFinalYear } from "@/lib/auth";
 import { Button, ButtonLink, Card, Empty, Input, PageTitle, Select, Tag, categoryTone, cx } from "@/components/ui";
 
 export const metadata = { title: "Gyan" };
@@ -13,7 +14,7 @@ export default async function GyanPage({ searchParams }: { searchParams: SP }) {
   const degree = sp.degree || "B.E.";
   const filters: PostFilters = { q: sp.q, category: sp.category, company: sp.company, year: sp.year, programme: sp.programme, name: sp.name, page: Number(sp.page) || 1 };
   const comingSoon = degree !== "B.E.";
-  const [result, years] = await Promise.all([comingSoon ? null : searchPosts(filters), postYears()]);
+  const [result, years, user] = await Promise.all([comingSoon ? null : searchPosts(filters), postYears(), currentUser()]);
   const live = PROGRAMMES.filter((p) => p.degree === "B.E.");
 
   const pageHref = (n: number) => {
@@ -29,7 +30,7 @@ export default async function GyanPage({ searchParams }: { searchParams: SP }) {
         title="Placement"
         mark="Gyan"
         lead="How seniors got through each company's process: rounds, preparation and advice, in their own words."
-        action={<ButtonLink href="/write" variant="secondary">Write a post</ButtonLink>}
+        action={user && isFinalYear(user) ? <ButtonLink href="/write" variant="secondary">Write a post</ButtonLink> : undefined}
       />
 
       <Card className="mb-6 p-4 md:p-5">
