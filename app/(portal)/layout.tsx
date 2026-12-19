@@ -12,7 +12,7 @@ export default async function PortalLayout({ children }: { children: React.React
   const initials = user.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-30 border-b border-t-4 border-line border-t-primary bg-surface/90 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-t-4 border-line border-t-topline bg-surface/90 backdrop-blur">
         <div className="mx-auto grid h-[4.25rem] max-w-[1440px] grid-cols-[1fr_auto] items-center gap-2 px-3 sm:gap-4 sm:px-4 md:px-6 lg:grid-cols-[1fr_auto_1fr]">
           <Link href="/" className="justify-self-start rounded-lg">
             <Logo />

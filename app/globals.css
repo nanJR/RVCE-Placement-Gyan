@@ -3,66 +3,68 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------- Tokens ----------
-   White cards on a cool light-grey page, thin borders, one strong blue for actions,
+   White cards on a soft grey page, thin borders, one purple for actions,
    and a faint doodle pattern of placement things behind everything.
    Tones, each with one meaning everywhere:
-     indigo = Placement      plum  = Internship
+     indigo = Placement (purple)   plum = Internship (pink)
      green  = met / strong   teal  = good fit
      amber  = partial / stretch / warning
      rose   = missing / not eligible / flagged
    Each tone has: solid (shapes, borders), fill (tag and card backgrounds),
    on (text placed on fill). */
 :root {
-  --bg: #f3f5fa;
+  --bg: #f6f5f9;
   --surface: #ffffff;
-  --surface-2: #eef1f7;
-  --ink: #141a2b;
-  --muted: #5a6275;
-  --line: #e0e4ee;
-  --line-soft: #e9ecf3;
-  --line-strong: #c9cfdc;
-  --shadow: rgba(20, 26, 43, 0.06);
-  --focus: #3b5bdb;
-  --primary: #2f4fd0;
-  --primary-soft: #e8edfd;
+  --surface-2: #f1eff6;
+  --ink: #1b1726;
+  --muted: #625d70;
+  --line: #e5e2ec;
+  --line-soft: #eeecf3;
+  --line-strong: #cfcadb;
+  --shadow: rgba(27, 23, 38, 0.06);
+  --focus: #7c3aed;
+  --primary: #7c3aed;
+  --primary-soft: #f1ebfe;
   --on-primary: #ffffff;
-  --mark: #2f4fd0;
+  --mark: #7c3aed;
+  --topline: #c9b6fb; /* light purple rule along the top of the header */
   --watermark: url("/watermark-light.svg");
 
-  --indigo: #3b5bdb; --indigo-fill: #e6ebfd; --indigo-on: #233a9e;
+  --indigo: #7c3aed; --indigo-fill: #efe8fe; --indigo-on: #5521b5;
   --teal: #0f8f84;   --teal-fill: #dff3f0;   --teal-on: #0a4b45;
-  --plum: #9b3d8c;   --plum-fill: #f6e4f2;   --plum-on: #6a2160;
+  --plum: #d6336c;   --plum-fill: #fde6ef;   --plum-on: #9c1c4b;
   --green: #22874a;  --green-fill: #e3f3e8;  --green-on: #17592f;
   --amber: #c27c0e;  --amber-fill: #fdf0d6;  --amber-on: #6b4300;
   --rose: #c43c4f;   --rose-fill: #fce6e8;   --rose-on: #8a1f2e;
-  --gray-fill: #eef1f6; --gray-on: #424a5c;
+  --gray-fill: #f0eef4; --gray-on: #48435a;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0e1220;
-  --surface: #161b2c;
-  --surface-2: #1d2337;
-  --ink: #e6e9f2;
-  --muted: #9aa3b8;
-  --line: #283048;
-  --line-soft: #222a40;
-  --line-strong: #3a4462;
+  --bg: #121019;
+  --surface: #1b1824;
+  --surface-2: #242030;
+  --ink: #ece9f3;
+  --muted: #a8a1b8;
+  --line: #2f2a3c;
+  --line-soft: #282435;
+  --line-strong: #433c55;
   --shadow: rgba(0, 0, 0, 0.35);
-  --focus: #8ea2ff;
-  --primary: #7f95ff;
-  --primary-soft: #1e2850;
-  --on-primary: #0b1233;
-  --mark: #8ea2ff;
+  --focus: #b69cff;
+  --primary: #b69cff;
+  --primary-soft: #2c2248;
+  --on-primary: #1d0b47;
+  --mark: #b69cff;
+  --topline: #6d55a8;
   --watermark: url("/watermark-dark.svg");
 
-  --indigo: #8ea2ff; --indigo-fill: #222c57; --indigo-on: #c9d3ff;
+  --indigo: #b69cff; --indigo-fill: #2e2450; --indigo-on: #ddd0ff;
   --teal: #4fc9bc;   --teal-fill: #123a37;   --teal-on: #a6ece4;
-  --plum: #d98bcb;   --plum-fill: #3a1d36;   --plum-on: #f2c8ea;
+  --plum: #f783ac;   --plum-fill: #45182b;   --plum-on: #fcc2d7;
   --green: #5fcf8a;  --green-fill: #143723;  --green-on: #b4ecc8;
   --amber: #f0b14a;  --amber-fill: #3a2b12;  --amber-on: #f8dca6;
   --rose: #f07a89;   --rose-fill: #3e1a20;   --rose-on: #f8c3ca;
-  --gray-fill: #242b41; --gray-on: #cdd3e1;
+  --gray-fill: #2a2636; --gray-on: #d6d1e1;
   color-scheme: dark;
 }
 
@@ -76,6 +78,7 @@
   --color-line-soft: var(--line-soft);
   --color-line-strong: var(--line-strong);
   --color-primary-soft: var(--primary-soft);
+  --color-topline: var(--topline);
   --color-primary: var(--primary);
   --color-on-primary: var(--on-primary);
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
@@ -101,7 +104,7 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
 
-/* One word of each page title in the action blue. */
+/* One word of each page title in the action purple. */
 .hl { color: var(--mark); }
 
 /* Buttons and pressable cards: a quiet hover, a small press. */
