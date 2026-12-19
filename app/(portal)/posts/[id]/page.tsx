@@ -83,7 +83,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
             <ul className="divide-y divide-line-soft">
               {others.map((o) => (
                 <li key={o.id}>
-                  <Link href={`/posts/${o.id}`} className="block py-2 hover:underline">
+                  <Link prefetch={false} href={`/posts/${o.id}`} className="block py-2 hover:underline">
                     <span className="text-sm font-semibold">{o.role}</span>
                     <span className="block font-mono text-xs text-muted">{o.year} · {o.category} · {o.programme_code}</span>
                   </Link>

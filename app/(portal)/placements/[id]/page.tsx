@@ -135,7 +135,7 @@ export default async function FitDetailPage({ params }: { params: Promise<{ id: 
               <ul className="divide-y divide-line-soft">
                 {posts.map((p) => (
                   <li key={p.id}>
-                    <Link href={`/posts/${p.id}`} className="block py-2.5 hover:underline">
+                    <Link prefetch={false} href={`/posts/${p.id}`} className="block py-2.5 hover:underline">
                       <span className="text-sm font-semibold">{p.author_name} · {p.role}</span>
                       <span className="block font-mono text-xs text-muted">{p.year} · {p.category} · {p.programme_code}</span>
                     </Link>

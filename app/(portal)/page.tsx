@@ -111,7 +111,7 @@ export default async function GyanPage({ searchParams }: { searchParams: SP }) {
                     <td className="font-mono font-medium">{p.year}</td>
                     <td className="text-sm">{p.programme_name}</td>
                     <td className="text-right">
-                      <Link href={`/posts/${p.id}`} className="press inline-flex min-h-9 items-center rounded-lg border-2 border-line bg-surface px-3 text-sm font-semibold shadow-flat">
+                      <Link prefetch={false} href={`/posts/${p.id}`} className="press inline-flex min-h-9 items-center rounded-lg border-2 border-line bg-surface px-3 text-sm font-semibold shadow-flat">
                         View
                       </Link>
                     </td>
@@ -125,7 +125,7 @@ export default async function GyanPage({ searchParams }: { searchParams: SP }) {
           <ul className="space-y-3 md:hidden">
             {result.rows.map((p) => (
               <li key={p.id}>
-                <Link href={`/posts/${p.id}`} className="press block rounded-xl border-2 border-line bg-surface p-4 shadow-flat">
+                <Link prefetch={false} href={`/posts/${p.id}`} className="press block rounded-xl border-2 border-line bg-surface p-4 shadow-flat">
                   <div className="mb-1 flex items-center justify-between gap-2">
                     <Tag tone={categoryTone(p.category)}>{p.category}</Tag>
                     <span className="font-mono text-sm font-medium">{p.year}</span>
@@ -155,7 +155,7 @@ function Pager({ page, pages, href }: { page: number; pages: number; href: (n: n
       {nums.map((n, i) => (
         <span key={n} className="flex items-center gap-1.5">
           {i > 0 && nums[i - 1] !== n - 1 && <span className="text-muted">…</span>}
-          <Link
+          <Link prefetch={false}
             href={href(n)}
             aria-current={n === page ? "page" : undefined}
             className={cx("grid size-9 place-items-center rounded-lg border-2 font-mono text-sm font-semibold", n === page ? "border-line bg-ink text-bg" : "border-line-soft hover:border-line")}
@@ -165,7 +165,7 @@ function Pager({ page, pages, href }: { page: number; pages: number; href: (n: n
         </span>
       ))}
       {page < pages && (
-        <Link href={href(page + 1)} className="ml-1 rounded-lg border-2 border-line-soft px-3 py-1.5 text-sm font-semibold hover:border-line">
+        <Link prefetch={false} href={href(page + 1)} className="ml-1 rounded-lg border-2 border-line-soft px-3 py-1.5 text-sm font-semibold hover:border-line">
           Next
         </Link>
       )}

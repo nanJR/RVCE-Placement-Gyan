@@ -35,7 +35,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
         {!q && (
           <div className="mt-4 flex flex-wrap gap-2">
             {EXAMPLES.map((e) => (
-              <Link key={e} href={`/ask?q=${encodeURIComponent(e)}`} className="rounded-lg border-2 border-line-soft px-3 py-1.5 text-sm hover:border-line">
+              <Link prefetch={false} key={e} href={`/ask?q=${encodeURIComponent(e)}`} className="rounded-lg border-2 border-line-soft px-3 py-1.5 text-sm hover:border-line">
                 {e}
               </Link>
             ))}
@@ -71,7 +71,7 @@ async function AnswerBlock({ q }: { q: string }) {
                 <p key={i}>
                   {p.text}{" "}
                   {p.post_ids.map((id) => (
-                    <Link key={id} href={`/posts/${id}`} className="mx-0.5 inline-grid h-5 min-w-5 place-items-center rounded border-[1.5px] border-line bg-[var(--mark)] px-1 align-[2px] font-mono text-[0.7rem] font-bold text-ink" aria-label={`Source ${num.get(id)}`}>
+                    <Link prefetch={false} key={id} href={`/posts/${id}`} className="mx-0.5 inline-grid h-5 min-w-5 place-items-center rounded border-[1.5px] border-line bg-[var(--mark)] px-1 align-[2px] font-mono text-[0.7rem] font-bold text-ink" aria-label={`Source ${num.get(id)}`}>
                       {num.get(id)}
                     </Link>
                   ))}
@@ -106,7 +106,7 @@ async function AnswerBlock({ q }: { q: string }) {
         <ol className="space-y-2">
           {sources.map((p) => (
             <li key={p.id}>
-              <Link href={`/posts/${p.id}`} className="press flex gap-3 rounded-xl border-2 border-line bg-surface p-3 shadow-flat">
+              <Link prefetch={false} href={`/posts/${p.id}`} className="press flex gap-3 rounded-xl border-2 border-line bg-surface p-3 shadow-flat">
                 <span className="grid size-6 shrink-0 place-items-center rounded border-[1.5px] border-line bg-[var(--mark)] font-mono text-xs font-bold">{num.get(p.id)}</span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between gap-2">

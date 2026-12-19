@@ -94,7 +94,7 @@ export default async function PlacementsPage() {
         <ol className="space-y-3 md:hidden">
           {eligible.map(({ drive, fit }, i) => (
             <li key={drive.id}>
-              <Link href={`/placements/${drive.id}`} className="press block rounded-xl border-2 border-line bg-surface p-4 shadow-flat">
+              <Link prefetch={false} href={`/placements/${drive.id}`} className="press block rounded-xl border-2 border-line bg-surface p-4 shadow-flat">
                 <div className="mb-1 flex items-start justify-between gap-3">
                   <div>
                     <p className="font-semibold"><span className="mr-1.5 font-mono text-sm text-muted">{i + 1}</span>{drive.company}</p>
@@ -146,7 +146,7 @@ export default async function PlacementsPage() {
                     </td>
                     <td><ScoreBar score={fit.score} tone={bandTone(fit.band)} /></td>
                     <td className="text-right">
-                      <Link href={`/placements/${drive.id}`} className="press inline-flex min-h-9 items-center rounded-lg border-2 border-line bg-surface px-3 text-sm font-semibold shadow-flat">
+                      <Link prefetch={false} href={`/placements/${drive.id}`} className="press inline-flex min-h-9 items-center rounded-lg border-2 border-line bg-surface px-3 text-sm font-semibold shadow-flat">
                         Why
                       </Link>
                     </td>
