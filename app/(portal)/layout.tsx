@@ -13,12 +13,12 @@ export default async function PortalLayout({ children }: { children: React.React
   return (
     <>
       <header className="sticky top-0 z-30 border-b-2 border-line bg-surface/95 backdrop-blur-sm">
-        <div className="flex h-16 items-center justify-between gap-4 px-4 md:px-6">
-          <Link href="/" className="rounded-lg">
+        <div className="grid h-16 grid-cols-[1fr_auto] items-center gap-4 px-4 md:px-6 lg:grid-cols-[1fr_auto_1fr]">
+          <Link href="/" className="justify-self-start rounded-lg">
             <Logo />
           </Link>
           <NavLinks admin={user.role === "admin"} />
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 justify-self-end">
             <ThemeToggle />
             <details className="relative">
               <summary className="press grid size-10 cursor-pointer list-none place-items-center rounded-lg border-2 border-line bg-[var(--indigo-fill)] font-mono text-sm font-semibold text-[var(--indigo-on)] shadow-flat" aria-label="Account">
