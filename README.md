@@ -46,7 +46,8 @@ npm run build   # production build
 3. **Environment variables** (Project > Settings > Environment Variables). See `.env.example` for each one:
    - `DATABASE_URL` from step 1
    - `AUTH_SECRET`: output of `openssl rand -base64 32`
-   - `ANTHROPIC_API_KEY` to switch the AI on, and optionally `AI_MODEL`
+   - `GEMINI_API_KEY` (from Google AI Studio) to switch the AI on, and optionally `GEMINI_MODEL` (default `gemini-3.5-flash-lite`)
+   - or `ANTHROPIC_API_KEY`, and optionally `AI_MODEL`. Gemini is used first if both keys are set
    - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `ADMIN_EMAILS` for college sign-in (below)
    - `CRON_SECRET`: any random string
 4. **Deploy.** `vercel.json` schedules `/api/cron/cleanup` once a day to delete resume data past its 30-day expiry.
@@ -58,7 +59,7 @@ In Google Cloud Console, create an OAuth client ID of type **Web application** a
 ## Privacy rules built into the code
 
 - The resume PDF is read in memory and never stored. Only the extracted skills, CGPA and project titles are saved, and they are deleted after 30 days or when the student clicks Delete.
-- Contact details are removed from resume text before any AI call, and the AI API does not train on inputs by default.
+- Contact details are removed from resume text before any AI call. The rest of the text does go to the AI provider. On the Gemini free tier, Google may use it to improve its products and human reviewers may read it, so use a free key only with sample or made-up resumes.
 - Resumes are never shown to companies or other students.
 - Posts go live only after the placement cell approves them. Pay figures and verbatim test questions are flagged before submission.
 
