@@ -106,7 +106,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
                       <ChevronRight aria-hidden className="size-4 text-muted transition-transform group-hover:translate-x-0.5" />
                     </Link>
                   ))}
-                  <p className="mt-2 text-center text-xs text-muted">Posts marked Sample are made up for the demo.</p>
+                  <p className="mt-2 text-center text-xs text-muted">This is a simulation. There is no affiliation with the companies named.</p>
                 </nav>
               )}
             </>

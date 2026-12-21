@@ -3,7 +3,7 @@
 A placement portal with two jobs:
 
 - **Gyan** for juniors: search senior-written placement and internship experiences by company, year, programme and topic.
-- **My placements** for final-years: upload a resume and see every on-campus drive checked for eligibility first, then ranked by how well the resume backs up what each company asks for, with honest tweak suggestions.
+- **My placements** for final-years: upload a resume and see every on-campus drive checked for eligibility first, then matched on how well the resume backs up what each company asks for, with honest tweak suggestions.
 
 The placement cell reviews every post before it goes live, adds drives from JDs, and decides which programmes are open (all 16 B.E. programmes at launch; M.Tech and MCA switch on later from the admin page).
 
@@ -27,7 +27,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000 and use a demo account. With no environment variables set, it runs on a built-in in-memory Postgres (PGlite) seeded with sample posts and drives, and AI features use the rule-based fallbacks. Sample posts and drives use real recruiter names so the demo looks like a real season, but the seniors, their accounts and the drive details are made up, and the portal labels them Sample. Set `DEMO_PASSWORD` to give the three demo accounts a password locally.
+Open http://localhost:3000 and use a demo account. With no environment variables set, it runs on a built-in in-memory Postgres (PGlite) seeded with sample posts and drives, and AI features use the rule-based fallbacks. Sample posts and drives use real recruiter names so the demo looks like a real season, but the seniors, their accounts and the drive details are made up, and the site footer says it is a simulation with no affiliation to the companies named. Set `DEMO_PASSWORD` to give the three demo accounts a password locally.
 
 ```bash
 npm test        # scoring and privacy tests

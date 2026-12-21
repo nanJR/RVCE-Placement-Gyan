@@ -36,7 +36,7 @@ export function UploadForm({ compact = false }: { compact?: boolean }) {
       <div className={cx("flex flex-wrap items-center gap-2", compact && "mt-3")}>
         <Button type="submit" disabled={pending || !fileName}>
           {pending ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : null}
-          {pending ? "Reading your resume…" : compact ? "Replace resume" : "Rank companies for me"}
+          {pending ? "Reading your resume…" : compact ? "Replace resume" : "Match me with companies"}
         </Button>
         {!compact && (
           <Button type="submit" name="sample" value="1" variant="secondary" disabled={pending}>

@@ -23,14 +23,14 @@ export default async function PlacementsPage() {
           eyebrow="For final-years"
           title="My"
           mark="placements"
-          lead="Upload your resume once. Every on-campus drive is checked for eligibility first, then ranked by how well your resume backs up what the company asks for."
+          lead="Upload your resume once. Every on-campus drive is checked for eligibility first, then matched on how well your resume backs up what the company asks for."
         />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
           <Card className="p-5 md:p-6">
             <UploadForm />
           </Card>
           <Card className="p-5 text-sm">
-            <h2 className="mb-2 font-display text-base font-bold">How the ranking works</h2>
+            <h2 className="mb-2 font-display text-base font-bold">How the matching works</h2>
             <ol className="list-decimal space-y-2 pl-5 text-muted">
               <li><b className="text-ink">Reading:</b> the AI lists your skills and quotes the exact line each one comes from. A skill it can&apos;t quote is dropped.</li>
               <li><b className="text-ink">Eligibility:</b> CGPA cut-off, programme and backlogs, checked first. If you&apos;re not eligible, you see why, and no score.</li>

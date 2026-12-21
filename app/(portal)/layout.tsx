@@ -43,12 +43,12 @@ export default async function PortalLayout({ children }: { children: React.React
           </div>
         </div>
       </header>
-      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6 md:px-6 lg:pb-12">
+      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-12 pt-6 md:px-6">
         {children}
       </main>
-      <footer className="hidden border-t border-line bg-surface/80 px-6 py-4 text-sm text-muted backdrop-blur lg:block">
+      <footer className="border-t border-line bg-surface/80 px-4 pb-28 pt-4 text-sm text-muted backdrop-blur md:px-6 lg:pb-4">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3">
-          <p>Placement Gyan is a student project for RVCE. Posts are written by seniors and checked by the placement cell before they appear.</p>
+          <p className="max-w-3xl">Placement Gyan is a student project for RVCE. This is a simulation: the posts and drives shown are made up, and there is no affiliation with the companies named.</p>
           <p className="font-mono text-xs">
             {isDemoDatabase() ? "demo database" : "live database"} · {aiEnabled() ? "AI on" : "AI off"}
           </p>
